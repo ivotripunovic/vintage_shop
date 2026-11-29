@@ -22,7 +22,7 @@
     var categories = data.categories;  // id → {path, stems}
     var MAX_SUGGESTIONS = 3;
 
-    var CHIP = "min-h-11 px-3 py-2 border text-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 ";
+    var CHIP = "scroll-mt-56 min-h-11 px-3 py-2 border text-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 ";
     var CHIP_OFF = "border-neutral-200 text-stone-700 hover:border-stone-400";
     var CHIP_ON = "border-stone-900 bg-neutral-50 text-stone-900";
     var LINK = "text-xs uppercase tracking-widest text-stone-500 hover:text-stone-900 transition-colors underline-offset-2";
@@ -32,6 +32,7 @@
     var openGroup = null;
     var suggestions = [];
     var focusAfter = null;
+    var missing = false;  // submitted without a category
 
     // --- Helpers ----------------------------------------------------------
 
@@ -65,6 +66,7 @@
     // --- Choosing ---------------------------------------------------------
 
     function pick(id) {
+        missing = false;
         select.value = String(id);
         browsing = false;
         openGroup = null;
@@ -88,7 +90,11 @@
                 words.forEach(function (word) {
                     var best = 0;
                     stems.forEach(function (stem) {
-                        if (stem.length > best && word.indexOf(stem) === 0) best = stem.length;
+                        // "sat$" matches only the whole word, "lamp" any word starting so
+                        var whole = stem.charAt(stem.length - 1) === "$";
+                        var bare = whole ? stem.slice(0, -1) : stem;
+                        var hit = whole ? word === bare : word.indexOf(bare) === 0;
+                        if (hit && bare.length > best) best = bare.length;
                     });
                     score += best;
                 });
@@ -195,6 +201,10 @@
 
     function render() {
         root.textContent = "";
+        if (missing && !select.value) {
+            root.appendChild(el("p", "text-xs text-red-600 mb-2", "Izaberite kategoriju."))
+                .setAttribute("role", "alert");
+        }
         var row = renderSuggestions();
         if (row) root.appendChild(row);
         if (!browsing && categories[select.value]) {
@@ -245,6 +255,21 @@
         }
     });
     select.addEventListener("change", function () { shown = select.value; });
+
+    // The select stays required, but hidden the browser can't point at it:
+    // say it here and open the list instead
+    select.addEventListener("invalid", function (event) {
+        event.preventDefault();
+        missing = true;
+        browsing = true;
+        openGroup = null;
+        focusAfter = "first";
+        render();
+    });
+
+    // The label names the picker group (aria-labelledby), not the hidden select
+    var label = document.getElementById("category-label");
+    if (label) label.removeAttribute("for");
 
     select.classList.add("hidden");
     root.classList.remove("hidden");

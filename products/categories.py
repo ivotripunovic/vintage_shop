@@ -11,6 +11,8 @@ from .models import ProductCategory
 
 # Extra words per category slug, as normalized stems (see normalize): a title
 # word matches when it starts with one, so "lamp" covers lampa, lampe, lampu.
+# A stem ending in "$" matches only the whole word (sat$: not satelit); short
+# stems must be whole words, or they match far too much.
 # The category's own name words count too. Slugs missing from the database
 # (renamed in admin) are ignored.
 CATEGORY_KEYWORDS = {
@@ -26,7 +28,7 @@ CATEGORY_KEYWORDS = {
         "farmerk",
         "majic",
         "kosulj",
-        "sak",
+        "sako",
         "bunda",
         "prsluk",
         "kombinezon",
@@ -41,7 +43,7 @@ CATEGORY_KEYWORDS = {
         "pantalon",
         "farmerk",
         "majic",
-        "sak",
+        "sako",
         "prsluk",
         "kravat",
     ],
@@ -60,7 +62,7 @@ CATEGORY_KEYWORDS = {
         "torb",
         "novcanik",
         "kais",
-        "sal",
+        "sal$",
         "marama",
         "sesir",
         "kapa",
@@ -95,12 +97,14 @@ CATEGORY_KEYWORDS = {
         "solj",
         "cajnik",
         "bokal",
-        "vaz",
+        "vaza",
+        "vaze",
         "zdel",
         "rosenthal",
     ],
     "kuca-kuhinja-trpezarija-case-i-servisi": [
-        "cas",
+        "casa",
+        "case",
         "servis",
         "pehar",
         "bokal",
@@ -111,7 +115,8 @@ CATEGORY_KEYWORDS = {
         "pribor",
         "kasik",
         "viljusk",
-        "noz",
+        "noz$",
+        "nozev",
         "nozev",
     ],
     "kuca-kuhinja-trpezarija-kristal": ["kristal", "bohemia", "brusen"],
@@ -150,7 +155,7 @@ CATEGORY_KEYWORDS = {
     ],
     "kuca-namestaj-retro-mid-century-komadi": [
         "retro",
-        "mid",
+        "mid$",
         "century",
         "jugoslov",
         "sezdeset",
@@ -161,7 +166,8 @@ CATEGORY_KEYWORDS = {
         "antik",
         "starinsk",
         "ogledal",
-        "ram",
+        "ram$",
+        "ramov",
         "figur",
         "svecnjak",
         "tepih",
@@ -176,9 +182,17 @@ CATEGORY_KEYWORDS = {
         "grafik",
         "pastel",
     ],
-    "umetnost-skulpture": ["skulptur", "statu", "bist", "figur", "bronz"],
+    "umetnost-skulpture": ["skulptur", "statu", "bista", "biste", "figur", "bronz"],
     "umetnost-fotografija": ["fotografij", "fotk"],
-    "umetnost-rucni-radovi": ["vez", "goblen", "heklan", "pleten", "rucn", "cipk"],
+    "umetnost-rucni-radovi": [
+        "vez$",
+        "vezen",
+        "goblen",
+        "heklan",
+        "pleten",
+        "rucn",
+        "cipk",
+    ],
     "umetnost-printovi-i-plakati": ["print", "plakat", "poster", "reprodukc"],
     "tehnika-i-elektronika-mobilni-telefoni": [
         "telefon",
@@ -195,7 +209,7 @@ CATEGORY_KEYWORDS = {
         "laptop",
         "kompjuter",
         "tastatur",
-        "mis",
+        "mis$",
         "monitor",
         "tablet",
         "ipad",
@@ -204,7 +218,7 @@ CATEGORY_KEYWORDS = {
     ],
     "tehnika-i-elektronika-tv-i-audio": [
         "televizor",
-        "tv",
+        "tv$",
         "radio",
         "gramofon",
         "zvucnik",
@@ -232,9 +246,9 @@ CATEGORY_KEYWORDS = {
         "mikser",
         "usisivac",
         "pegl",
-        "fen",
+        "fen$",
         "toster",
-        "ves",
+        "ves$",
         "masin",
         "aparat",
     ],
@@ -257,7 +271,14 @@ CATEGORY_KEYWORDS = {
         "numizmat",
         "novcanic",
     ],
-    "kolekcionarski-predmeti-znacke": ["znack", "bedz", "orden", "medalj", "pin"],
+    "kolekcionarski-predmeti-znacke": [
+        "znack",
+        "bedz",
+        "orden",
+        "medalj",
+        "pin$",
+        "pinov",
+    ],
     "kolekcionarski-predmeti-razglednice": [
         "razglednic",
         "markic",
@@ -274,7 +295,7 @@ CATEGORY_KEYWORDS = {
         "izdanj",
     ],
     "kolekcionarski-predmeti-satovi": [
-        "sat",
+        "sat$",
         "rucni",
         "dzepni",
         "budilnik",
@@ -283,10 +304,11 @@ CATEGORY_KEYWORDS = {
         "seiko",
         "swatch",
     ],
-    "sport-i-slobodno-vreme-bicikli": ["bicikl", "rog", "pony", "bmx"],
+    "sport-i-slobodno-vreme-bicikli": ["bicikl", "rog$", "pony", "bmx$"],
     "sport-i-slobodno-vreme-fitnes-oprema": [
         "fitnes",
-        "teg",
+        "teg$",
+        "tegov",
         "bucic",
         "traka",
         "sobni",
@@ -321,12 +343,13 @@ CATEGORY_KEYWORDS = {
         "puzzle",
         "slagalic",
         "drustven",
-        "sah",
-        "voz",
+        "sah$",
+        "sahovsk",
+        "vozic",
         "lego",
     ],
     "upcycled": ["upcycl", "reciklir", "prepravlj", "preraden"],
-    "handmade": ["handmade", "rucno", "rucni", "unikat"],
+    "handmade": ["handmade", "rucno", "unikat"],
 }
 
 # Name words too common to point at one category
@@ -440,7 +463,7 @@ def recent_category_ids(seller, ids):
         return []
     latest = (
         seller.products.filter(is_deleted=False, category_id__in=ids)
-        .order_by("-created_at")
+        .order_by("-created_at", "-id")
         .values_list("category_id", flat=True)[:30]
     )
     counts = Counter(latest)

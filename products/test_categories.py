@@ -44,7 +44,10 @@ class KeywordTests(SimpleTestCase):
         for slug, stems in CATEGORY_KEYWORDS.items():
             for stem in stems:
                 self.assertEqual(stem, normalize(stem), slug)
-                self.assertRegex(stem, r"^[a-z]+$", slug)
+                self.assertRegex(stem, r"^[a-z]+\$?$", slug)
+                # Short prefixes match too much: "cas" would catch časopis
+                if len(stem) < 4:
+                    self.assertTrue(stem.endswith("$"), (slug, stem))
 
     def test_normalize_drops_diacritics(self):
         self.assertEqual(

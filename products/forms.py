@@ -112,6 +112,7 @@ class ProductForm(forms.ModelForm):
         category = self.fields["category"]
         category.required = True
         category.error_messages["required"] = "Izaberite kategoriju."
+        category.error_messages["invalid_choice"] = "Izaberite kategoriju sa liste."
         # Only the most specific categories, and none the site curates; a
         # listing already in another one keeps it (#93)
         ids = set(ProductCategory.objects.choosable().values_list("id", flat=True))

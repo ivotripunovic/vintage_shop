@@ -2,18 +2,26 @@
 
 from django.db import migrations, models
 
-# Kept for curation by the site, not offered on the listing form
+# Kept for curation by the site, not offered on the listing form. By slug or
+# by name, in case either was edited in admin.
 CURATION_SLUGS = ["novo", "editors-pick"]
+CURATION_NAMES = ["Novo", "Editors pick"]
+
+
+def curation(apps):
+    Category = apps.get_model("products", "ProductCategory")
+    return Category.objects.filter(
+        models.Q(slug__in=CURATION_SLUGS)
+        | models.Q(name__in=CURATION_NAMES, parent__isnull=True)
+    )
 
 
 def hide_curation(apps, schema_editor):
-    Category = apps.get_model("products", "ProductCategory")
-    Category.objects.filter(slug__in=CURATION_SLUGS).update(sellers_can_choose=False)
+    curation(apps).update(sellers_can_choose=False)
 
 
 def show_curation(apps, schema_editor):
-    Category = apps.get_model("products", "ProductCategory")
-    Category.objects.filter(slug__in=CURATION_SLUGS).update(sellers_can_choose=True)
+    curation(apps).update(sellers_can_choose=True)
 
 
 class Migration(migrations.Migration):
