@@ -12,6 +12,13 @@ from django.utils import timezone
 from core.models import SoftDeleteModel, TimeStampedModel
 
 
+class ProductCategoryQuerySet(models.QuerySet):
+    def choosable(self):
+        """Categories a seller may put a listing in: leaves that are not
+        kept for curation (Novo, Editors pick)."""
+        return self.filter(sellers_can_choose=True, children__isnull=True)
+
+
 class ProductCategory(models.Model):
     """Product categories/classifications. parent=None means top-level category."""
 
@@ -26,6 +33,13 @@ class ProductCategory(models.Model):
         related_name="children",
     )
     order = models.PositiveIntegerField(default=0)
+    sellers_can_choose = models.BooleanField(
+        default=True,
+        help_text="Prodavci mogu da izaberu ovu kategoriju za oglas (samo ako "
+        "nema podkategorija). Isključite za kategorije koje uređuje sajt.",
+    )
+
+    objects = ProductCategoryQuerySet.as_manager()
 
     class Meta:
         ordering = ["order", "name"]

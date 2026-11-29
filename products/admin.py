@@ -20,8 +20,8 @@ from .models import (
 
 @admin.register(ProductCategory)
 class ProductCategoryAdmin(admin.ModelAdmin):
-    list_display = ["name", "parent", "slug"]
-    list_filter = ["parent"]
+    list_display = ["name", "parent", "slug", "sellers_can_choose"]
+    list_filter = ["sellers_can_choose", "parent"]
     prepopulated_fields = {"slug": ("name",)}
 
 

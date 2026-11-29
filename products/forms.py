@@ -9,7 +9,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from PIL import Image
 
-from .models import Product
+from .categories import CategoryTree
+from .models import Product, ProductCategory
 
 MB = 1024 * 1024
 # Per photo, and per request: nginx rejects bodies over 20 MB
@@ -108,9 +109,19 @@ class ProductForm(forms.ModelForm):
         ]:
             self.fields[name].error_messages["required"] = message
         # Buyers browse and filter by both, so a listing needs them
-        self.fields["category"].required = True
-        self.fields["category"].empty_label = "Izaberite kategoriju"
-        self.fields["category"].error_messages["required"] = "Izaberite kategoriju."
+        category = self.fields["category"]
+        category.required = True
+        category.error_messages["required"] = "Izaberite kategoriju."
+        # Only the most specific categories, and none the site curates; a
+        # listing already in another one keeps it (#93)
+        ids = set(ProductCategory.objects.choosable().values_list("id", flat=True))
+        if self.instance.category_id:
+            ids.add(self.instance.category_id)
+        self.category_ids = ids
+        category.queryset = ProductCategory.objects.filter(id__in=ids)
+        # The picker (static/js/category-picker.js) reuses the tree
+        self.category_tree = CategoryTree()
+        category.choices = self.category_tree.choices(ids, "Izaberite kategoriju")
         self.fields["condition"].required = True
         self.fields["condition"].empty_label = None
         self.fields["condition"].error_messages["required"] = "Izaberite stanje."
