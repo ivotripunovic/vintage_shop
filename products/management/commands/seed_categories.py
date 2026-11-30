@@ -4,9 +4,12 @@ from django.utils.text import slugify
 from products.models import ProductCategory
 
 # Hierarchy from Grupe.md
-# Strings = leaf node, dicts with "children" = intermediate node
+# Strings = leaf node, dicts with "children" = intermediate node.
+# "sellers_can_choose": False marks categories the site curates; sellers
+# don't get them on the listing form (set only when a category is created,
+# so a change made in admin stays).
 CATEGORIES = [
-    {"name": "Novo"},
+    {"name": "Novo", "sellers_can_choose": False},
     {
         "name": "Moda",
         "children": [
@@ -99,7 +102,7 @@ CATEGORIES = [
     },
     {"name": "Upcycled"},
     {"name": "Handmade"},
-    {"name": "Editors pick"},
+    {"name": "Editors pick", "sellers_can_choose": False},
 ]
 
 
@@ -114,11 +117,14 @@ def make_slug(name, parent=None):
 def seed_node(node, parent, order, counters):
     """Recursively create a category node and its children."""
     name = node if isinstance(node, str) else node["name"]
+    choosable = True
+    if isinstance(node, dict):
+        choosable = node.get("sellers_can_choose", True)
     slug = make_slug(name, parent)
     obj, created = ProductCategory.objects.get_or_create(
         name=name,
         parent=parent,
-        defaults={"slug": slug, "order": order},
+        defaults={"slug": slug, "order": order, "sellers_can_choose": choosable},
     )
     if not created and obj.order != order:
         obj.order = order

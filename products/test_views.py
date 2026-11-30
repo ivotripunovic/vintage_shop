@@ -23,6 +23,7 @@ from products.popularity import (
     touch_recent_viewer,
 )
 from sellers.models import Seller
+from sellers.testing import make_seller
 from users.models import User
 
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) Firefox/130.0"
@@ -474,4 +475,74 @@ class DefaultsAndAutosaveTests(TestCase):
         self.assertContains(
             edit,
             f'data-autosave-key="product-form:{self.seller.id}:{self.original.id}"',
+        )
+
+
+class CategoryPickerPageTests(TestCase):
+    """The listing form's category picker (#93)."""
+
+    def setUp(self):
+        self.seller = make_seller(email="picker@test.com")
+        self.client.force_login(self.seller.user)
+        self.condition = ProductCondition.objects.create(name="Dobro")
+        self.novo = ProductCategory.objects.create(
+            name="Novo", slug="novo", sellers_can_choose=False
+        )
+        self.lampe = ProductCategory.objects.create(name="Lampe", slug="lampe")
+
+    def _listing(self, category):
+        return Product.objects.create(
+            seller=self.seller,
+            title="Stona lampa",
+            description="Mesing",
+            price=Decimal("4500"),
+            category=category,
+            condition=self.condition,
+        )
+
+    def test_create_page_has_picker_with_recent_categories(self):
+        self._listing(self.lampe)
+        response = self.client.get(reverse("product_create"))
+        self.assertContains(response, 'id="category-picker-data"')
+        self.assertContains(response, "js/category-picker.js")
+        picker = response.context["category_picker"]
+        self.assertEqual(list(picker["categories"]), [str(self.lampe.id)])
+        self.assertEqual(picker["recent"], [self.lampe.id])
+
+    def test_first_listing_form_has_no_recent_categories(self):
+        self.client.force_login(
+            User.objects.create_user(
+                email="new@test.com", username="new@test.com", password="x"
+            )
+        )
+        response = self.client.get(reverse("product_create"))
+        self.assertEqual(response.context["category_picker"]["recent"], [])
+
+    def test_create_form_forgets_a_category_no_longer_offered(self):
+        self._listing(self.novo)
+        form = self.client.get(reverse("product_create")).context["form"]
+        self.assertIsNone(form["category"].value())
+        self.assertEqual(form["condition"].value(), self.condition.id)
+
+    def test_create_rejects_a_curation_category(self):
+        response = self.client.post(
+            reverse("product_create"),
+            {
+                "title": "Lampa",
+                "description": "Mesing",
+                "price": "4500",
+                "category": self.novo.id,
+                "condition": self.condition.id,
+                "action": "save",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("category", response.context["form"].errors)
+        self.assertFalse(Product.objects.filter(title="Lampa").exists())
+
+    def test_edit_keeps_existing_curation_category(self):
+        product = self._listing(self.novo)
+        response = self.client.get(reverse("product_edit", args=[product.id]))
+        self.assertIn(
+            str(self.novo.id), response.context["category_picker"]["categories"]
         )

@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods
 
 from sellers.models import ANONYMOUS_SELLER_NAME, Seller
 
+from .categories import picker_data
 from .forms import MAX_IMAGE_MB, MAX_PHOTOS, ProductForm
 from .models import PhotoUpload, Product, ProductImage
 from .photos import (
@@ -115,6 +116,8 @@ def _form_context(seller, form, photos, photo_errors, product=None, user=None):
         "text_tips": TEXT_TIPS,
         "tip_rules": TEXT_RULES,
         "count_tips": COUNT_TIPS,
+        # For the category picker (static/js/category-picker.js)
+        "category_picker": picker_data(form.category_tree, form.category_ids, seller),
     }
     if product is None:
         context.update(
@@ -207,6 +210,8 @@ def product_create_view(request):
         seller = _get_seller_or_403(request)
         initial = _last_used_defaults(seller) if seller else {}
         form = ProductForm(initial=initial)
+        if form.initial.get("category") not in form.category_ids:
+            form.initial.pop("category", None)  # no longer offered to sellers
 
     return render(
         request,
