@@ -572,6 +572,17 @@ class PublishAndAddNextTests(PhotoUploadTestCase):
             fetch_redirect_response=False,
         )
 
+    def test_photo_warnings_stay_with_the_published_listing(self):
+        kept = self.upload().json()["id"]
+        response = self.publish_next(photos=[kept, 999999])  # one went missing
+        product = Product.objects.get(title="Stona lampa")
+        self.assertEqual(product.status, "published")
+        self.assertRedirects(
+            response,
+            reverse("product_seller_detail", args=[product.id]),
+            fetch_redirect_response=False,
+        )
+
     def test_free_tier_publishes_as_usual(self):
         self.seller.tier = "garazna"
         self.seller.save(update_fields=["tier"])

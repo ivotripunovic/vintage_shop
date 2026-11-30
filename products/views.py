@@ -179,6 +179,7 @@ def product_create_view(request):
                 for upload in extra:
                     upload.delete()  # its files go with it (products.signals)
 
+            warned = bool(missing or photo_errors or extra)
             if missing:
                 messages.warning(request, missing_message(missing))
             for error in photo_errors:
@@ -196,9 +197,10 @@ def product_create_view(request):
                     messages.error(request, f"Nacrt je sačuvan, ali: {error}")
                     if not kept:
                         return redirect(_photos_url(product))
-                elif action == "publish_next" and seller.has_store:
+                elif action == "publish_next" and seller.has_store and not warned:
                     # Straight to a blank form; category and condition carry
-                    # over through _last_used_defaults (#95)
+                    # over through _last_used_defaults (#95). Photo warnings
+                    # belong next to this listing, so those go there instead.
                     messages.success(
                         request,
                         f'"{product.title}" je objavljen. Dodajte sledeći oglas.',
