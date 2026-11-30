@@ -1,3 +1,11 @@
+# 2026-11-30
+- Category picker (#93, PR #94): sellers pick only leaf categories the site doesn't curate (new `ProductCategory.sellers_can_choose`, off for Novo and Editors pick). The form shows two steps, top level then its categories, with one-tap suggestions from the title's words and the seller's recent categories (`products/categories.py`). The grouped select stays as the no-JS fallback. Needs `migrate` on deploy
+- Publish and add next (#95, PR #96): paid tiers (Održivo, Premijum) get "Objavi i dodaj sledeći" on the new-listing form. It publishes and opens a blank form with category and condition kept. If publishing fails, or photos had problems, it goes to the listing instead
+- User dashboard bug from 2026-05-07 closed: account settings and the seller dashboard exist, and a crawl of 22 pages as a signed-in user found no broken internal links. The placeholder footer links (Cene, Privatnost, Uslovi, Kontakt) stay in TODO
+
+# 2026-11-25
+- Everyone can buy and sell (#89, PR #90): no buyer/seller roles. A seller profile opens quietly with the first saved listing, the welcome-page choice is gone, and only the paid tiers get a store page
+
 # 2026-11-03
 - Deployed the one-page listing form (#44) to production and ran `backfill_photos` there: existing photos now have thumbnails and quality measurements (originals not rewritten). Installed the daily `purge-photo-uploads` cron (03:40)
 - HEAD responses without a body (#64, PR #65): since gunicorn 26, every HEAD request logged `WSGI app sent body bytes on a no-body response`, every 5 minutes for UptimeRobot's `HEAD /health/`. A middleware that runs first now empties HEAD bodies, keeps the GET's `Content-Length`, leaves 1xx/204/304 alone, and works under WSGI and ASGI
