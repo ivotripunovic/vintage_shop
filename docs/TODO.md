@@ -8,6 +8,7 @@ Keep entries short. Move an item to `DAILY.md` or close its issue when it is don
 
 ## Next
 
+- [ ] 'Objavi i dodaj sledeći' on the new-listing form for paid tiers (#95). PR open.
 - [ ] Two-step category picker with title suggestions on the listing form (#93); sellers pick only leaf, non-curation categories. PR open.
 - [ ] Every user can buy and sell (#89): drop the buyer/seller roles, open a shop at the first listing, remove the welcome-page choice. Full task: [features/everyone-can-sell.md](features/everyone-can-sell.md). PR open.
 
