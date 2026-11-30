@@ -528,3 +528,69 @@ class PublishReviewTests(PhotoUploadTestCase):
         script = r'<script id="listing-tip-rules" type="application/json">(.*?)<'
         rules = json.loads(re.search(script, response.content.decode()).group(1))
         self.assertEqual(rules, TEXT_RULES)
+
+
+class PublishAndAddNextTests(PhotoUploadTestCase):
+    """'Objavi i dodaj sledeći' for paid tiers (#95)."""
+
+    BUTTON = 'value="publish_next"'
+
+    def setUp(self):
+        super().setUp()
+        self.seller.tier = "odrzivo"
+        self.seller.save(update_fields=["tier"])
+
+    def publish_next(self, **overrides):
+        return self.client.post(
+            reverse("product_create"),
+            self.form_data(action="publish_next", **overrides),
+        )
+
+    def test_publishes_and_opens_a_blank_form_with_the_same_category(self):
+        response = self.publish_next(photos=[self.upload().json()["id"]])
+        # Not fetched here: that would use up the success message
+        self.assertRedirects(
+            response, reverse("product_create"), fetch_redirect_response=False
+        )
+        product = Product.objects.get(title="Stona lampa")
+        self.assertEqual(product.status, "published")
+
+        page = self.client.get(reverse("product_create"))
+        self.assertContains(page, "je objavljen. Dodajte sledeći oglas.")
+        form = page.context["form"]
+        self.assertIsNone(form["title"].value())
+        self.assertEqual(form["category"].value(), self.category.id)
+        self.assertEqual(form["condition"].value(), self.condition.id)
+
+    def test_without_a_photo_sends_the_seller_to_add_one(self):
+        response = self.publish_next()
+        product = Product.objects.get(title="Stona lampa")
+        self.assertEqual(product.status, "draft")
+        self.assertRedirects(
+            response,
+            reverse("product_edit", args=[product.id]) + "#fotografije",
+            fetch_redirect_response=False,
+        )
+
+    def test_free_tier_publishes_as_usual(self):
+        self.seller.tier = "garazna"
+        self.seller.save(update_fields=["tier"])
+        response = self.publish_next(photos=[self.upload().json()["id"]])
+        product = Product.objects.get(title="Stona lampa")
+        self.assertEqual(product.status, "published")
+        self.assertRedirects(
+            response, reverse("product_seller_detail", args=[product.id])
+        )
+
+    def test_button_only_for_paid_tiers_on_a_new_listing(self):
+        self.assertContains(self.client.get(reverse("product_create")), self.BUTTON)
+        edit = self.client.get(reverse("product_edit", args=[self.make_product().id]))
+        self.assertNotContains(edit, self.BUTTON)
+        self.seller.tier = "garazna"
+        self.seller.save(update_fields=["tier"])
+        self.assertNotContains(self.client.get(reverse("product_create")), self.BUTTON)
+
+    def test_no_button_when_no_listings_are_left(self):
+        with mock.patch.object(Seller, "listings_left_this_month", return_value=0):
+            response = self.client.get(reverse("product_create"))
+        self.assertNotContains(response, self.BUTTON)

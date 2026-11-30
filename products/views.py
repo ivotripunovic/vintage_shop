@@ -130,6 +130,8 @@ def _form_context(seller, form, photos, photo_errors, product=None, user=None):
                 else seller.listings_left_this_month()
             ),
             listing_limit_message=seller.listing_limit_message(),
+            # Paid tiers list in batches: publish and open a blank form (#95)
+            can_add_next=seller.has_store,
         )
     else:
         context.update(
@@ -185,13 +187,23 @@ def product_create_view(request):
                 messages.warning(
                     request, f"Sačuvano je prvih {MAX_PHOTOS} fotografija."
                 )
-            if request.POST.get("action") == "publish":
+            action = request.POST.get("action")
+            if action in ("publish", "publish_next"):
                 # Same rules as everywhere: a photo, and a free listing slot
                 error = publish_listing(seller, product)
                 if error:
+                    # Fix this one first, whichever button was pressed
                     messages.error(request, f"Nacrt je sačuvan, ali: {error}")
                     if not kept:
                         return redirect(_photos_url(product))
+                elif action == "publish_next" and seller.has_store:
+                    # Straight to a blank form; category and condition carry
+                    # over through _last_used_defaults (#95)
+                    messages.success(
+                        request,
+                        f'"{product.title}" je objavljen. Dodajte sledeći oglas.',
+                    )
+                    return redirect("product_create")
                 else:
                     messages.success(
                         request, f'"{product.title}" je objavljen i vidljiv kupcima.'
