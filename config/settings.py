@@ -363,6 +363,8 @@ SITE_NAME = config("SITE_NAME", default="Vintage Shop")
 CURRENCY_SYMBOL = config("CURRENCY_SYMBOL", default="RSD")
 INSTAGRAM_URL = config("INSTAGRAM_URL", default="")
 FACEBOOK_URL = config("FACEBOOK_URL", default="")
+# Shown on the contact page (/kontakt/); the page leaves it out when empty
+CONTACT_EMAIL = config("CONTACT_EMAIL", default="")
 
 # HTTPS behind nginx (deploy/nginx.conf)
 # Nginx terminates SSL, proxies only from its HTTPS server block and always

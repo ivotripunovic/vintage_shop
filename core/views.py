@@ -12,6 +12,8 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
+from sellers.models import all_tier_settings
+
 from .emails import (
     read_confirm_token,
     read_unsubscribe_token,
@@ -207,6 +209,20 @@ def manifest(request):
         ],
     }
     return JsonResponse(data, content_type="application/manifest+json")
+
+
+@require_safe
+def pricing(request):
+    """Seller plans with their price, listing limit and expiry (#98)."""
+    return render(request, "core/pricing.html", {"tiers": all_tier_settings()})
+
+
+@require_safe
+def contact(request):
+    """How to reach the site (#98)."""
+    return render(
+        request, "core/contact.html", {"CONTACT_EMAIL": settings.CONTACT_EMAIL}
+    )
 
 
 @require_safe

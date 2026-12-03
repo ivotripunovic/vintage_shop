@@ -239,14 +239,7 @@ class Seller(TimeStampedModel):
     @property
     def tier_settings(self):
         """Listing limit and price for this seller's tier."""
-        tier = SellerTier.objects.filter(tier=self.tier).first()
-        if tier is None:
-            return DEFAULT_TIER_SETTINGS[self.tier]
-        return {
-            "monthly_listing_limit": tier.monthly_listing_limit,
-            "monthly_price": tier.monthly_price,
-            "listing_expiry_days": tier.listing_expiry_days,
-        }
+        return tier_settings(self.tier)
 
     @property
     def monthly_listing_limit(self):
@@ -365,6 +358,39 @@ class SellerTier(TimeStampedModel):
 
     def __str__(self):
         return self.get_tier_display()
+
+
+def tier_settings(tier):
+    """Listing limit, price and expiry for a tier (see SellerTier)."""
+    return _tier_settings(tier, SellerTier.objects.filter(tier=tier).first())
+
+
+def _tier_settings(tier, row):
+    """The tier's SellerTier row, or DEFAULT_TIER_SETTINGS without one."""
+    if row is None:
+        return dict(DEFAULT_TIER_SETTINGS[tier])
+    return {
+        "monthly_listing_limit": row.monthly_listing_limit,
+        "monthly_price": row.monthly_price,
+        "listing_expiry_days": row.listing_expiry_days,
+    }
+
+
+def all_tier_settings():
+    """Every tier, cheapest first, for the pricing page; one query."""
+    rows = {row.tier: row for row in SellerTier.objects.all()}
+    tiers = [
+        {
+            "tier": tier,
+            "name": name,
+            "has_store": tier in STORE_TIERS,
+            **_tier_settings(tier, rows.get(tier)),
+        }
+        for tier, name in TIER_CHOICES
+    ]
+    # Same price: the plan that gives less first (TIER_CHOICES runs top down)
+    rank = {tier: -i for i, (tier, _) in enumerate(TIER_CHOICES)}
+    return sorted(tiers, key=lambda t: (t["monthly_price"], rank[t["tier"]]))
 
 
 class SellerSubscription(TimeStampedModel):
