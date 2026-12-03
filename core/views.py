@@ -212,7 +212,6 @@ def manifest(request):
 
 
 @require_safe
-@require_safe
 def pricing(request):
     """Seller plans with their price, listing limit and expiry (#98)."""
     return render(request, "core/pricing.html", {"tiers": all_tier_settings()})
@@ -226,6 +225,7 @@ def contact(request):
     )
 
 
+@require_safe
 def install_app(request):
     """How to add the site to a phone's home screen."""
     return render(request, "core/install_app.html")

@@ -7,6 +7,7 @@ from decimal import Decimal
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from core.checks import contact_email_set
 from sellers.models import SellerTier, all_tier_settings
 
 
@@ -30,13 +31,25 @@ class PricingPageTests(TestCase):
         self.assertContains(response, "7.000")
         self.assertNotContains(response, "Do 50 novih oglasa")
 
+    def test_tiers_in_one_query(self):
+        with self.assertNumQueries(1):
+            all_tier_settings()
+
+    def test_same_price_lists_the_smaller_plan_first(self):
+        SellerTier.objects.update_or_create(
+            tier="odrzivo", defaults={"monthly_price": Decimal("0")}
+        )
+        self.assertEqual(
+            [t["tier"] for t in all_tier_settings()],
+            ["garazna", "odrzivo", "premijum"],
+        )
+
     def test_falls_back_to_defaults_without_admin_rows(self):
         SellerTier.objects.all().delete()
         self.assertEqual(all_tier_settings()[1]["monthly_listing_limit"], 50)
 
     def test_page_shows_every_tier(self):
-        with self.assertNumQueries(2):  # tiers + footer categories
-            response = self.client.get(reverse("pricing"))
+        response = self.client.get(reverse("pricing"))
         self.assertContains(response, "Besplatno")
         self.assertContains(response, "Do 10 novih oglasa mesečno")
         self.assertContains(response, "Oglas traje 30 dana")
@@ -60,7 +73,19 @@ class ContactPageTests(TestCase):
     def test_without_contact_details_only_the_listing_note(self):
         response = self.client.get(reverse("contact"))
         self.assertNotContains(response, "mailto:")
+        self.assertNotContains(response, ">Instagram</a>")
         self.assertContains(response, "Pošalji poruku prodavcu")
 
+    @override_settings(CONTACT_EMAIL="", INSTAGRAM_URL="https://instagram.com/x")
+    def test_social_link_without_email(self):
+        response = self.client.get(reverse("contact"))
+        self.assertNotContains(response, "mailto:")
+        self.assertContains(response, ">Instagram</a>")
+
     def test_post_not_allowed(self):
-        self.assertEqual(self.client.post(reverse("contact")).status_code, 405)
+        for name in ["contact", "pricing", "install_app"]:
+            self.assertEqual(self.client.post(reverse(name)).status_code, 405, name)
+
+    @override_settings(DEBUG=False, CONTACT_EMAIL="")
+    def test_deploy_check_warns_without_contact_email(self):
+        self.assertEqual([w.id for w in contact_email_set(None)], ["core.W002"])

@@ -388,7 +388,9 @@ def all_tier_settings():
         }
         for tier, name in TIER_CHOICES
     ]
-    return sorted(tiers, key=lambda t: t["monthly_price"])
+    # Same price: the plan that gives less first (TIER_CHOICES runs top down)
+    rank = {tier: -i for i, (tier, _) in enumerate(TIER_CHOICES)}
+    return sorted(tiers, key=lambda t: (t["monthly_price"], rank[t["tier"]]))
 
 
 class SellerSubscription(TimeStampedModel):
