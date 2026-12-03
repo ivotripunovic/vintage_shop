@@ -8,6 +8,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from core.checks import contact_email_set, legal_details_set
+from core.test_waitlist import _middleware_with_coming_soon_gate
 from sellers.models import INVOICE_DUE_DAYS, SellerTier, all_tier_settings
 
 
@@ -111,6 +112,25 @@ class LegalPagesTests(TestCase):
         response = self.client.get(reverse("privacy"))
         self.assertContains(response, "Ko vodi sajt")
         self.assertNotContains(response, "mailto:")
+
+    @override_settings(LEGAL_NAME="", LEGAL_ADDRESS="Ulica 1", LEGAL_ID="MB 1")
+    def test_address_and_id_only_with_a_legal_name(self):
+        response = self.client.get(reverse("terms"))
+        self.assertNotContains(response, "Ulica 1")
+        self.assertNotContains(response, "MB 1")
+
+    @override_settings(
+        COMING_SOON=True,
+        COMING_SOON_SECRET="",
+        MIDDLEWARE=_middleware_with_coming_soon_gate(),
+    )
+    def test_readable_behind_the_coming_soon_gate_without_site_nav(self):
+        self.assertContains(self.client.get("/"), reverse("privacy"))  # gate page
+        for name in ["privacy", "terms"]:
+            response = self.client.get(reverse(name))
+            self.assertContains(response, "Ko vodi sajt")
+            self.assertNotContains(response, 'id="nav-categories"')
+            self.assertNotContains(response, "<header")
 
     def test_terms_use_the_invoice_due_days(self):
         response = self.client.get(reverse("terms"))

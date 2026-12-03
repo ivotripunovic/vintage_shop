@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends PAGE_BASE|default:"base.html" %}
 {% block title %}Uslovi korišćenja — {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
@@ -48,7 +48,7 @@
         <ul>
             <li>Svaki prodavac počinje sa besplatnim paketom. Plaćeni paketi, njihove cene i ograničenja navedeni su na stranici <a href="{% url 'pricing' %}" class="underline hover:text-stone-900">Cene</a>.</li>
             <li>Pretplata se plaća mesečno, po računu, u roku od {{ invoice_due_days }} dana. Ako račun ne bude plaćen na vreme, prodavnica može biti privremeno isključena dok se ne plati.</li>
-            <li>Pretplatu možete otkazati u bilo kom trenutku i ona važi do kraja plaćenog meseca. Plaćeni meseci se ne vraćaju.</li>
+            <li>Paket možete promeniti ili otkazati u bilo kom trenutku. Promena važi odmah, a neplaćeni računi za prethodni paket se poništavaju. Već plaćeni iznos se ne vraća.</li>
             <li>Cene paketa možemo promeniti. Nova cena važi od sledećeg obračunskog meseca, a obavestićemo vas pre toga.</li>
         </ul>
     </section>

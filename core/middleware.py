@@ -9,6 +9,8 @@ WAITLIST_PREFIX = "/waitlist/"
 HEALTH_PATH = "/health/"
 MANIFEST_PATH = "/manifest.webmanifest"
 ROBOTS_PATH = "/robots.txt"
+# The waitlist collects emails, so its visitors can read how they are handled
+LEGAL_PATHS = ("/privatnost/", "/uslovi/")
 
 
 class ComingSoonMiddleware:
@@ -46,13 +48,20 @@ class ComingSoonMiddleware:
             return self.get_response(request)
 
         # Admin, static/media assets, the favicon, the web app manifest, the
-        # uptime monitor's health check, and the waitlist endpoints (so
-        # visitors can join the mailing list) pass through for everyone.
-        # The visitor is still gated, so error pages on these paths must not
-        # show the site navigation (see core.context_processors).
+        # uptime monitor's health check, the waitlist endpoints (so
+        # visitors can join the mailing list) and the privacy and terms pages
+        # pass through for everyone.
+        # The visitor is still gated, so pages on these paths must not show
+        # the site navigation (PAGE_BASE in core.context_processors).
         if request.path.startswith(
             ("/admin/", "/static/", "/media/", WAITLIST_PREFIX)
-        ) or request.path in (HEALTH_PATH, "/favicon.ico", MANIFEST_PATH, ROBOTS_PATH):
+        ) or request.path in (
+            HEALTH_PATH,
+            "/favicon.ico",
+            MANIFEST_PATH,
+            ROBOTS_PATH,
+            *LEGAL_PATHS,
+        ):
             request.coming_soon_gated = True
             return self.get_response(request)
 

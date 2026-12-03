@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends PAGE_BASE|default:"base.html" %}
 {% block title %}Privatnost — {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
@@ -19,7 +19,7 @@
             <li><strong>Poruke, ocene i prodaje:</strong> poruke koje razmenite sa drugim korisnicima, ocene i odgovori na njih, prijave ocena, sačuvani prodavci i lista želja, i koji je predmet kome prodat.</li>
             <li><strong>Plaćeni paketi:</strong> pretplata, računi i evidencija uplata.</li>
             <li><strong>Lista čekanja:</strong> email adresa i IP adresa sa koje ste se prijavili.</li>
-            <li><strong>Tehnički podaci:</strong> server beleži IP adresu, pregledač i stranicu koju ste otvorili. Brojimo i preglede oglasa, uz oznaku sesije a ne vaše ime.</li>
+            <li><strong>Tehnički podaci:</strong> server beleži IP adresu, pregledač i stranicu koju ste otvorili. Brojimo i preglede oglasa: za prijavljene korisnike uz nalog, a za ostale uz oznaku sesije.</li>
         </ul>
     </section>
 
