@@ -1,0 +1,15 @@
+{# Shared top of /privatnost/ and /uslovi/: title, draft notice, who runs the site #}
+<h1 class="font-serif text-4xl font-light text-center mb-3">{{ title }}</h1>
+<p class="text-xs text-stone-400 text-center mb-8">Poslednja izmena: {{ updated }}</p>
+
+{# Remove once the text is legally reviewed #}
+<p class="text-xs text-amber-700 border border-amber-200 bg-amber-50 p-3 mb-8">Nacrt: ovaj tekst još nije pravno proveren i može se izmeniti.</p>
+
+<section class="border border-neutral-200 p-5 mb-10" aria-labelledby="operator">
+    <h2 id="operator" class="text-xs uppercase tracking-widest text-stone-700 mb-3">Ko vodi sajt</h2>
+    <p class="text-sm text-stone-700 leading-relaxed">
+        {% if LEGAL_NAME %}{{ LEGAL_NAME }}{% if LEGAL_ADDRESS %}, {{ LEGAL_ADDRESS }}{% endif %}{% if LEGAL_ID %}<br>{{ LEGAL_ID }}{% endif %}{% else %}{{ SITE_NAME }}{% endif %}
+        {% if CONTACT_EMAIL %}<br>Email: <a href="mailto:{{ CONTACT_EMAIL }}" class="underline hover:text-stone-900">{{ CONTACT_EMAIL }}</a>{% endif %}
+    </p>
+    <p class="text-xs text-stone-500 mt-2">U daljem tekstu „mi”. Pišite nam i preko <a href="{% url 'contact' %}" class="underline hover:text-stone-900">stranice Kontakt</a>.</p>
+</section>

@@ -365,6 +365,10 @@ INSTAGRAM_URL = config("INSTAGRAM_URL", default="")
 FACEBOOK_URL = config("FACEBOOK_URL", default="")
 # Shown on the contact page (/kontakt/); the page leaves it out when empty
 CONTACT_EMAIL = config("CONTACT_EMAIL", default="")
+# Who runs the site, named on the privacy and terms pages (/privatnost/, /uslovi/)
+LEGAL_NAME = config("LEGAL_NAME", default="")
+LEGAL_ADDRESS = config("LEGAL_ADDRESS", default="")
+LEGAL_ID = config("LEGAL_ID", default="")  # e.g. "MB 12345678, PIB 123456789"
 
 # HTTPS behind nginx (deploy/nginx.conf)
 # Nginx terminates SSL, proxies only from its HTTPS server block and always

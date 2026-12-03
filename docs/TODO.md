@@ -16,4 +16,4 @@ Keep entries short. Move an item to `DAILY.md` or close its issue when it is don
 
 ## Bugs
 
-- [ ] Footer links Privatnost and Uslovi are placeholders (`href="#"` in `templates/base.html`): they need legal text. Cene and Kontakt: #98.
+- [ ] Privatnost and Uslovi (#100) are drafts: get the text legally reviewed, set `LEGAL_NAME`, `LEGAL_ADDRESS`, `LEGAL_ID` in the production `.env`, then remove the draft notice in `templates/core/_legal_header.html`.
