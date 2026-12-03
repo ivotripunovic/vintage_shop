@@ -13,9 +13,11 @@ from django.urls import include, path, re_path
 from django.views.generic import RedirectView
 
 from core.views import (
+    contact,
     health,
     install_app,
     manifest,
+    pricing,
     robots,
     waitlist_confirm,
     waitlist_subscribe,
@@ -58,6 +60,8 @@ urlpatterns = [
     ),
     path("manifest.webmanifest", manifest, name="manifest"),
     path("install/", install_app, name="install_app"),
+    path("cene/", pricing, name="pricing"),
+    path("kontakt/", contact, name="contact"),
     path("robots.txt", robots, name="robots"),
     path("health/", health, name="health"),
     path("waitlist/subscribe/", waitlist_subscribe, name="waitlist_subscribe"),

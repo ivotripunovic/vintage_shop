@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Kontakt — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto py-6 md:py-12">
+    <h1 class="font-serif text-4xl font-light text-center mb-3">Kontakt</h1>
+    <p class="text-xs text-stone-400 text-center leading-relaxed mb-10">Pitanja o nalogu, paketima ili radu sajta? Pišite nam.</p>
+
+    {% if CONTACT_EMAIL or INSTAGRAM_URL or FACEBOOK_URL %}
+    <section class="border border-neutral-200 p-5 mb-6" aria-labelledby="contact-us">
+        <h2 id="contact-us" class="text-xs uppercase tracking-widest text-stone-700 mb-4">{{ SITE_NAME }}</h2>
+        <ul class="text-sm text-stone-700 space-y-2">
+            {% if CONTACT_EMAIL %}<li>Email: <a href="mailto:{{ CONTACT_EMAIL }}" class="underline hover:text-stone-900">{{ CONTACT_EMAIL }}</a></li>{% endif %}
+            {% if INSTAGRAM_URL %}<li><a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900">Instagram</a></li>{% endif %}
+            {% if FACEBOOK_URL %}<li><a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900">Facebook</a></li>{% endif %}
+        </ul>
+    </section>
+    {% endif %}
+
+    <section aria-labelledby="contact-notes">
+        <h2 id="contact-notes" class="text-xs uppercase tracking-widest text-stone-500 mb-3">Pitanja o oglasu</h2>
+        <p class="text-xs text-stone-500 leading-relaxed">Za pitanja o predmetu, ceni ili preuzimanju pišite prodavcu direktno, dugmetom „Pošalji poruku prodavcu” na stranici oglasa. Kupovinu dogovarate sa prodavcem.</p>
+    </section>
+</div>
+
+{% endblock %}

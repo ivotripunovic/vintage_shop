@@ -16,4 +16,4 @@ Keep entries short. Move an item to `DAILY.md` or close its issue when it is don
 
 ## Bugs
 
-- [ ] Footer links Cene, Privatnost, Uslovi and Kontakt are placeholders (`href="#"` in `templates/base.html`) with no pages behind them.
+- [ ] Footer links Privatnost and Uslovi are placeholders (`href="#"` in `templates/base.html`): they need legal text. Cene and Kontakt: #98.

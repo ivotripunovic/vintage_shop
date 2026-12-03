@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load currency_filters %}
+{% block title %}Cene — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto py-6 md:py-12">
+    <h1 class="font-serif text-4xl font-light text-center mb-3">Cene</h1>
+    <p class="text-xs text-stone-400 text-center leading-relaxed mb-10 max-w-xl mx-auto">Kupovina je besplatna za sve. Prodaju možete početi besplatno, a plaćeni paketi donose više oglasa i sopstvenu prodavnicu.</p>
+
+    <div class="grid gap-6 md:grid-cols-3 mb-10">
+        {% for tier in tiers %}
+        <section class="border {% if tier.has_store %}border-stone-900{% else %}border-neutral-200{% endif %} p-6 flex flex-col" aria-labelledby="tier-{{ tier.tier }}">
+            <h2 id="tier-{{ tier.tier }}" class="text-xs uppercase tracking-widest text-stone-700 mb-4">{{ tier.name }}</h2>
+            <p class="font-serif text-3xl font-light text-stone-900 mb-6">
+                {% if tier.monthly_price %}{{ tier.monthly_price|rsd }}<span class="text-xs font-sans text-stone-400"> / mesečno</span>{% else %}Besplatno{% endif %}
+            </p>
+            <ul class="text-sm text-stone-700 space-y-2.5">
+                <li>{% if tier.monthly_listing_limit is None %}Neograničen broj novih oglasa{% else %}Do {{ tier.monthly_listing_limit }} novih oglasa mesečno{% endif %}</li>
+                <li>{% if tier.listing_expiry_days is None %}Oglasi ne ističu{% else %}Oglas traje {{ tier.listing_expiry_days }} dana, zatim ga obnovite{% endif %}</li>
+                {% if tier.has_store %}
+                <li>Prodavnica sa vašim imenom i sopstvenom stranicom</li>
+                <li>Mesto na listi prodavnica</li>
+                <li>Brže dodavanje: „Objavi i dodaj sledeći”</li>
+                {% else %}
+                <li>Oglasi se prikazuju pod vašim imenom</li>
+                {% endif %}
+            </ul>
+        </section>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mb-10">
+        <a href="{% url 'seller_register' %}" class="inline-block text-xs uppercase tracking-widest bg-stone-900 text-white px-6 py-3 hover:bg-stone-700 transition-colors">Počni da prodaješ</a>
+    </div>
+
+    <section class="max-w-xl mx-auto" aria-labelledby="pricing-notes">
+        <h2 id="pricing-notes" class="text-xs uppercase tracking-widest text-stone-500 mb-3">Napomene</h2>
+        <ul class="text-xs text-stone-500 leading-relaxed space-y-1.5 list-disc pl-4">
+            <li>Svaki nalog počinje sa besplatnim paketom.</li>
+            <li>Za prelazak na plaćeni paket <a href="{% url 'contact' %}" class="underline hover:text-stone-900">javite nam se</a>. Pretplata se plaća mesečno, po računu.</li>
+            <li>Cene su u dinarima.</li>
+        </ul>
+    </section>
+</div>
+
+{% endblock %}
