@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Uslovi korišćenja — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+
+<article class="max-w-2xl mx-auto py-6 md:py-12 text-sm text-stone-700 leading-relaxed">
+    {% include "core/_legal_header.html" with title="Uslovi korišćenja" updated="3. decembar 2026." %}
+
+    <p class="mb-8">Korišćenjem sajta {{ SITE_NAME }} prihvatate ove uslove. Kako postupamo sa vašim podacima piše u <a href="{% url 'privacy' %}" class="underline hover:text-stone-900">politici privatnosti</a>.</p>
+
+    <div class="space-y-8 [&_h2]:text-xs [&_h2]:uppercase [&_h2]:tracking-widest [&_h2]:text-stone-900 [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5">
+
+    <section>
+        <h2>1. Šta je {{ SITE_NAME }}</h2>
+        <p>{{ SITE_NAME }} je oglasni prostor za polovne, vintage i ručno rađene predmete. Kupac i prodavac se dogovaraju direktno, porukama na sajtu. Mi nismo strana u kupoprodaji: ne prodajemo predmete iz oglasa, ne primamo novac za njih i ne garantujemo za njihovo stanje, isporuku ni plaćanje.</p>
+    </section>
+
+    <section>
+        <h2>2. Nalog</h2>
+        <ul>
+            <li>Za nalog vam treba važeća email adresa. Morate biti punoletni, ili imati saglasnost roditelja ili staratelja.</li>
+            <li>Podaci u nalogu treba da budu tačni. Odgovorni ste za sve što se radi preko vašeg naloga, pa lozinku čuvajte za sebe.</li>
+            <li>Nalog možete obrisati u svakom trenutku, zahtevom preko stranice <a href="{% url 'contact' %}" class="underline hover:text-stone-900">Kontakt</a>.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Kupovina</h2>
+        <ul>
+            <li>Cenu, plaćanje, preuzimanje ili slanje dogovarate sa prodavcem. Savetujemo da predmet pogledate ili zatražite dodatne fotografije pre plaćanja, i da ne plaćate unapred nepoznatim prodavcima.</li>
+            <li>Kada prodavac predmet označi kao prodat vama, oboje možete da ostavite ocenu.</li>
+            <li>Ako je prodavac trgovac, imate i prava koja vam kao potrošaču daje Zakon o zaštiti potrošača, i ta prava ostvarujete kod prodavca.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Prodaja</h2>
+        <ul>
+            <li>Možete prodavati samo ono što je vaše ili za šta imate pravo da prodate. Opis, stanje i cena moraju biti tačni, a fotografije moraju prikazivati baš taj predmet.</li>
+            <li>Nije dozvoljeno oglašavati: falsifikate i kopije robnih marki, ukradene predmete, oružje i municiju, drogu, lekove, duvan i alkohol, žive životinje, opasne materije, i sve čija je prodaja zakonom zabranjena ili ograničena.</li>
+            <li>Ako prodajete kao preduzetnik ili privredno društvo, potvrdite status trgovca u podešavanjima prodavnice. Tada ste vi odgovorni da poštujete propise o trgovini i zaštiti potrošača.</li>
+            <li>Kada predmet prodate, označite ga kao prodat.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Paketi i plaćanje</h2>
+        <ul>
+            <li>Svaki prodavac počinje sa besplatnim paketom. Plaćeni paketi, njihove cene i ograničenja navedeni su na stranici <a href="{% url 'pricing' %}" class="underline hover:text-stone-900">Cene</a>.</li>
+            <li>Pretplata se plaća mesečno, po računu, u roku od {{ invoice_due_days }} dana. Ako račun ne bude plaćen na vreme, prodavnica može biti privremeno isključena dok se ne plati.</li>
+            <li>Pretplatu možete otkazati u bilo kom trenutku i ona važi do kraja plaćenog meseca. Plaćeni meseci se ne vraćaju.</li>
+            <li>Cene paketa možemo promeniti. Nova cena važi od sledećeg obračunskog meseca, a obavestićemo vas pre toga.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Sadržaj koji objavljujete</h2>
+        <ul>
+            <li>Tekstovi i fotografije ostaju vaši. Objavom nam dajete neisključivo i besplatno pravo da ih prikazujemo na sajtu i u njegovoj promociji, dok je oglas objavljen.</li>
+            <li>Ocene treba da budu iskrene i da se odnose na kupoprodaju. Neprimerenu ocenu možete prijaviti.</li>
+            <li>U porukama nije dozvoljeno uznemiravanje, uvrede, neželjene poruke ni pokušaji prevare.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>7. Pregled i uklanjanje</h2>
+        <p>Oglase, ocene i prijave možemo da pregledamo. Sadržaj koji krši ove uslove ili zakon možemo da izmenimo, sakrijemo ili uklonimo, a nalog koji ih krši da privremeno ili trajno isključimo. Kad god je moguće, javićemo vam razlog.</p>
+    </section>
+
+    <section>
+        <h2>8. Odgovornost</h2>
+        <p>Trudimo se da sajt radi bez prekida i grešaka, ali to ne možemo da garantujemo. Ne odgovaramo za tačnost oglasa ni za postupke korisnika, niti za štetu nastalu iz kupoprodaje među njima, osim kada je zakon drugačije propisuje.</p>
+    </section>
+
+    <section>
+        <h2>9. Izmene i merodavno pravo</h2>
+        <p>Ove uslove možemo da izmenimo. Datum na vrhu pokazuje poslednju izmenu, a o važnim izmenama obavestićemo vas emailom pre nego što počnu da važe. Na ove uslove primenjuje se pravo Republike Srbije.</p>
+    </section>
+
+    </div>
+</article>
+
+{% endblock %}

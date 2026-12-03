@@ -1,5 +1,5 @@
 """
-Pricing and contact pages behind the footer links (#98).
+Pricing, contact, privacy and terms pages behind the footer links (#98, #100).
 """
 
 from decimal import Decimal
@@ -7,8 +7,8 @@ from decimal import Decimal
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from core.checks import contact_email_set
-from sellers.models import SellerTier, all_tier_settings
+from core.checks import contact_email_set, legal_details_set
+from sellers.models import INVOICE_DUE_DAYS, SellerTier, all_tier_settings
 
 
 class PricingPageTests(TestCase):
@@ -89,3 +89,46 @@ class ContactPageTests(TestCase):
     @override_settings(DEBUG=False, CONTACT_EMAIL="")
     def test_deploy_check_warns_without_contact_email(self):
         self.assertEqual([w.id for w in contact_email_set(None)], ["core.W002"])
+
+
+class LegalPagesTests(TestCase):
+    @override_settings(
+        LEGAL_NAME="Firma doo",
+        LEGAL_ADDRESS="Ulica 1, Beograd",
+        LEGAL_ID="MB 1, PIB 2",
+        CONTACT_EMAIL="kontakt@example.com",
+    )
+    def test_pages_name_who_runs_the_site(self):
+        for name in ["privacy", "terms"]:
+            response = self.client.get(reverse(name))
+            self.assertContains(response, "Firma doo, Ulica 1, Beograd")
+            self.assertContains(response, "MB 1, PIB 2")
+            self.assertContains(response, 'href="mailto:kontakt@example.com"')
+            self.assertContains(response, "Nacrt")
+
+    @override_settings(LEGAL_NAME="", LEGAL_ADDRESS="", LEGAL_ID="", CONTACT_EMAIL="")
+    def test_without_details_falls_back_to_site_name(self):
+        response = self.client.get(reverse("privacy"))
+        self.assertContains(response, "Ko vodi sajt")
+        self.assertNotContains(response, "mailto:")
+
+    def test_terms_use_the_invoice_due_days(self):
+        response = self.client.get(reverse("terms"))
+        self.assertContains(response, f"u roku od {INVOICE_DUE_DAYS} dana")
+        self.assertContains(response, reverse("pricing"))
+        self.assertContains(response, reverse("privacy"))
+
+    def test_footer_has_no_placeholder_links(self):
+        response = self.client.get(reverse("privacy"))
+        self.assertNotContains(response, 'href="#"')
+        self.assertContains(response, f'href="{reverse("terms")}"')
+
+    def test_post_not_allowed(self):
+        for name in ["privacy", "terms"]:
+            self.assertEqual(self.client.post(reverse(name)).status_code, 405, name)
+
+    @override_settings(DEBUG=False, LEGAL_NAME="x", LEGAL_ADDRESS="", LEGAL_ID="")
+    def test_deploy_check_lists_missing_details(self):
+        warnings = legal_details_set(None)
+        self.assertEqual([w.id for w in warnings], ["core.W003"])
+        self.assertIn("LEGAL_ADDRESS, LEGAL_ID", warnings[0].msg)

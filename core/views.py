@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
-from sellers.models import all_tier_settings
+from sellers.models import INVOICE_DUE_DAYS, all_tier_settings
 
 from .emails import (
     read_confirm_token,
@@ -223,6 +223,30 @@ def contact(request):
     return render(
         request, "core/contact.html", {"CONTACT_EMAIL": settings.CONTACT_EMAIL}
     )
+
+
+def _legal_context():
+    """Who runs the site and how to reach them, for the legal pages."""
+    return {
+        "CONTACT_EMAIL": settings.CONTACT_EMAIL,
+        "LEGAL_NAME": settings.LEGAL_NAME,
+        "LEGAL_ADDRESS": settings.LEGAL_ADDRESS,
+        "LEGAL_ID": settings.LEGAL_ID,
+    }
+
+
+@require_safe
+def privacy(request):
+    """Privacy policy, a draft until it is legally reviewed (#100)."""
+    return render(request, "core/privacy.html", _legal_context())
+
+
+@require_safe
+def terms(request):
+    """Terms of use, a draft until it is legally reviewed (#100)."""
+    context = _legal_context()
+    context["invoice_due_days"] = INVOICE_DUE_DAYS
+    return render(request, "core/terms.html", context)
 
 
 @require_safe

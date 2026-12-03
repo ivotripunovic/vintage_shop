@@ -29,3 +29,23 @@ def contact_email_set(app_configs, **kwargs):
             id="core.W002",
         )
     ]
+
+
+@register(deploy=True)
+def legal_details_set(app_configs, **kwargs):
+    """The privacy and terms pages name who runs the site."""
+    missing = [
+        name
+        for name in ("LEGAL_NAME", "LEGAL_ADDRESS", "LEGAL_ID")
+        if not getattr(settings, name)
+    ]
+    if settings.DEBUG or not missing:
+        return []
+    return [
+        Warning(
+            f"{', '.join(missing)} empty; /privatnost/ and /uslovi/ don't say "
+            "who runs the site.",
+            hint="Set them in the server .env.",
+            id="core.W003",
+        )
+    ]

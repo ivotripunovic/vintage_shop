@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Privatnost — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+
+<article class="max-w-2xl mx-auto py-6 md:py-12 text-sm text-stone-700 leading-relaxed">
+    {% include "core/_legal_header.html" with title="Politika privatnosti" updated="3. decembar 2026." %}
+
+    <p class="mb-8">Ovde piše koje podatke o vama čuvamo, zašto, ko ih vidi i koja prava imate po Zakonu o zaštiti podataka o ličnosti. Za podatke na sajtu odgovorni smo mi, kao rukovalac.</p>
+
+    <div class="space-y-8 [&_h2]:text-xs [&_h2]:uppercase [&_h2]:tracking-widest [&_h2]:text-stone-900 [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5">
+
+    <section>
+        <h2>Koje podatke čuvamo</h2>
+        <ul>
+            <li><strong>Nalog:</strong> email adresa, lozinka (samo u šifrovanom obliku, ne možemo je pročitati), ime i prezime, profilna slika i kratak opis ako ih unesete. Ako se prijavite preko Google, Facebook ili Apple naloga, od njih dobijamo email adresu i ime.</li>
+            <li><strong>Oglasi:</strong> naslov, opis, cena, kategorija, stanje i fotografije. Sa fotografija pre čuvanja brišemo metapodatke, uključujući lokaciju na kojoj su snimljene.</li>
+            <li><strong>Prodavci:</strong> naziv i opis prodavnice, lokacija i slika ako ih unesete, podaci o bankovnom računu, i vreme i tekst izjave o statusu trgovca ako je potvrdite.</li>
+            <li><strong>Poruke, ocene i prodaje:</strong> poruke koje razmenite sa drugim korisnicima, ocene i odgovori na njih, prijave ocena, sačuvani prodavci i lista želja, i koji je predmet kome prodat.</li>
+            <li><strong>Plaćeni paketi:</strong> pretplata, računi i evidencija uplata.</li>
+            <li><strong>Lista čekanja:</strong> email adresa i IP adresa sa koje ste se prijavili.</li>
+            <li><strong>Tehnički podaci:</strong> server beleži IP adresu, pregledač i stranicu koju ste otvorili. Brojimo i preglede oglasa, uz oznaku sesije a ne vaše ime.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Zašto i na osnovu čega</h2>
+        <ul>
+            <li><strong>Da bi sajt radio za vas</strong> (izvršenje ugovora, odnosno ovih <a href="{% url 'terms' %}" class="underline hover:text-stone-900">uslova</a>): nalog, oglasi, poruke, ocene, obaveštenja emailom o novim porukama i naplata paketa.</li>
+            <li><strong>Zakonske obaveze:</strong> čuvanje računa i evidencije uplata.</li>
+            <li><strong>Legitimni interes:</strong> bezbednost sajta, sprečavanje prevara i zloupotreba, pregled oglasa i prijava, i statistika poseta bez praćenja pojedinaca.</li>
+            <li><strong>Pristanak:</strong> lista čekanja. Pristanak možete povući linkom za odjavu u svakom emailu.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Ko vidi vaše podatke</h2>
+        <ul>
+            <li><strong>Svi posetioci:</strong> objavljeni oglasi, ime prodavca (ili naziv prodavnice), lokacija prodavnice i ocene.</li>
+            <li><strong>Sagovornik:</strong> poruke u razgovoru vidi samo druga strana u tom razgovoru, osim kada ga sa vama otvori naš tim.</li>
+            <li><strong>Naš tim:</strong> administratori, radi pregleda oglasa, rešavanja prijava i podrške.</li>
+            <li><strong>Pružaoci usluga</strong> koji podatke obrađuju za nas: hosting servera, slanje emailova (SendGrid), i Google Fonts i Tailwind CDN, koji pri učitavanju stranice vide vašu IP adresu. Neki od njih rade iz drugih zemalja, uključujući SAD.</li>
+            <li><strong>Google, Facebook i Apple</strong>, samo ako se preko njih prijavljujete.</li>
+        </ul>
+        <p class="mt-3">Podatke ne prodajemo i ne koristimo ih za reklame.</p>
+    </section>
+
+    <section>
+        <h2>Koliko dugo</h2>
+        <ul>
+            <li>Podatke naloga, oglase i poruke čuvamo dok imate nalog. Obrisan oglas više nije vidljiv na sajtu, ali ostaje u bazi dok se nalog ne obriše.</li>
+            <li>Serverske beleške i rezervne kopije baze čuvamo oko 14 dana.</li>
+            <li>Račune i uplate čuvamo onoliko koliko propisi o računovodstvu nalažu, i posle brisanja naloga.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Kolačići i memorija pregledača</h2>
+        <p>Koristimo samo kolačiće bez kojih sajt ne radi: za prijavu (sesija) i za zaštitu formulara. U memoriji vašeg pregledača čuvamo nacrt oglasa koji pišete i to da ste zatvorili ponudu za instaliranje aplikacije. Nemamo reklamne ni analitičke kolačiće.</p>
+    </section>
+
+    <section>
+        <h2>Vaša prava</h2>
+        <p class="mb-3">Imate pravo da zatražite uvid u svoje podatke, njihovu ispravku ili brisanje, ograničenje obrade i kopiju podataka u čitljivom obliku, i da uložite prigovor na obradu zasnovanu na legitimnom interesu. Većinu podataka možete sami da izmenite u podešavanjima naloga.</p>
+        <p class="mb-3">Za brisanje naloga ili bilo koji drugi zahtev pišite nam sa email adrese naloga. Odgovaramo najkasnije u roku od 30 dana.</p>
+        <p>Ako mislite da vaše podatke obrađujemo protivno zakonu, možete podneti pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (<a href="https://www.poverenik.rs" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900">poverenik.rs</a>).</p>
+    </section>
+
+    <section>
+        <h2>Zaštita</h2>
+        <p>Sajt radi samo preko šifrovane veze (HTTPS), lozinke čuvamo šifrovane, a pristup bazi imaju samo administratori.</p>
+    </section>
+
+    <section>
+        <h2>Izmene</h2>
+        <p>Ako izmenimo ovu politiku, izmenićemo i datum na vrhu, a o važnim izmenama obavestićemo vas emailom.</p>
+    </section>
+
+    </div>
+</article>
+
+{% endblock %}
