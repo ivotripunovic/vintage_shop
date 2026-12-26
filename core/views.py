@@ -228,7 +228,12 @@ def contact(request):
 
 
 def _legal_context():
-    """Who runs the site and how to reach them, for the legal pages."""
+    """
+    Who runs the site and how to reach them, for the legal pages.
+    404 while those pages are archived (#105).
+    """
+    if not settings.LEGAL_PAGES_ENABLED:
+        raise Http404("The legal pages are archived.")
     return {
         "CONTACT_EMAIL": settings.CONTACT_EMAIL,
         "LEGAL_NAME": settings.LEGAL_NAME,

@@ -480,10 +480,12 @@
                 </ul>
             </div>
             <div>
-                <p class="text-xs uppercase tracking-widest text-stone-700 mb-4">Pravno</p>
+                <p class="text-xs uppercase tracking-widest text-stone-700 mb-4">{% if LEGAL_PAGES_ENABLED %}Pravno{% else %}Pomoć{% endif %}</p>
                 <ul class="space-y-2.5">
+                    {% if LEGAL_PAGES_ENABLED %}
                     <li><a href="{% url 'privacy' %}" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Privatnost</a></li>
                     <li><a href="{% url 'terms' %}" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Uslovi</a></li>
+                    {% endif %}
                     <li><a href="{% url 'contact' %}" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Kontakt</a></li>
                 </ul>
             </div>

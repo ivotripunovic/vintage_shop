@@ -353,6 +353,10 @@ COMING_SOON_SECRET = config("COMING_SOON_SECRET", default="")
 # Archived for now (off); the page returns 404 until this is turned on
 PRICING_ENABLED = config("PRICING_ENABLED", default=False, cast=bool)
 
+# Privacy and terms pages (/privatnost/, /uslovi/) and the links to them.
+# Archived until the text is finished (off); both return 404. Turn on before launch
+LEGAL_PAGES_ENABLED = config("LEGAL_PAGES_ENABLED", default=False, cast=bool)
+
 # Waitlist
 # Look up MX records to reject emails on domains that can't receive mail
 WAITLIST_CHECK_DNS = config("WAITLIST_CHECK_DNS", default=True, cast=bool)

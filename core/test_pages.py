@@ -66,6 +66,7 @@ class PricingPageTests(TestCase):
         self.assertContains(response, f'href="{reverse("contact")}"')
 
 
+@override_settings(LEGAL_PAGES_ENABLED=True)
 class ArchivedPricingTests(TestCase):
     """PRICING_ENABLED is off by default: no page and nothing pointing to it."""
 
@@ -122,6 +123,40 @@ class ContactPageTests(TestCase):
         self.assertEqual([w.id for w in contact_email_set(None)], ["core.W002"])
 
 
+class ArchivedLegalPagesTests(TestCase):
+    """LEGAL_PAGES_ENABLED is off by default: no pages, no links (#105)."""
+
+    def assert_no_legal_links(self, response):
+        for name in ["privacy", "terms"]:
+            self.assertNotContains(response, reverse(name))
+
+    def test_pages_not_found(self):
+        for name in ["privacy", "terms"]:
+            self.assertEqual(self.client.get(reverse(name)).status_code, 404, name)
+
+    def test_footer_keeps_only_contact(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, reverse("contact"))
+        self.assertNotContains(response, "Pravno")
+        self.assert_no_legal_links(response)
+
+    @override_settings(
+        COMING_SOON=True,
+        COMING_SOON_SECRET="",
+        MIDDLEWARE=_middleware_with_coming_soon_gate(),
+    )
+    def test_behind_the_coming_soon_gate(self):
+        self.assert_no_legal_links(self.client.get("/"))
+        for name in ["privacy", "terms"]:
+            response = self.client.get(reverse(name))
+            self.assertNotContains(response, "<header", status_code=404)
+
+    @override_settings(DEBUG=False, LEGAL_NAME="", LEGAL_ADDRESS="", LEGAL_ID="")
+    def test_no_deploy_warning_about_details(self):
+        self.assertEqual(legal_details_set(None), [])
+
+
+@override_settings(LEGAL_PAGES_ENABLED=True)
 class LegalPagesTests(TestCase):
     @override_settings(
         LEGAL_NAME="Firma doo",
