@@ -41,8 +41,11 @@ These are the defaults in the code. The values in use are edited in admin under
 ## Late payment
 
 Run **Mark selected invoices as overdue** on the pending invoice. This suspends
-the seller, which hides their listings and store from buyers. Marking the invoice
-as verified later reactivates them.
+the seller: their store and listing pages return a 404. Marking the invoice as
+verified later reactivates them.
+
+Known gap: a suspended seller's listings still appear in the browse and category
+results, but clicking one leads to the 404.
 
 ## Downgrade a seller
 
