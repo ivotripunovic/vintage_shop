@@ -39,7 +39,7 @@ def legal_details_set(app_configs, **kwargs):
         for name in ("LEGAL_NAME", "LEGAL_ADDRESS", "LEGAL_ID")
         if not getattr(settings, name)
     ]
-    if settings.DEBUG or not missing:
+    if settings.DEBUG or not settings.LEGAL_PAGES_ENABLED or not missing:
         return []
     return [
         Warning(
