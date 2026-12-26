@@ -12,6 +12,7 @@ def site_settings(request):
         "CURRENCY_SYMBOL": settings.CURRENCY_SYMBOL,
         "INSTAGRAM_URL": settings.INSTAGRAM_URL,
         "FACEBOOK_URL": settings.FACEBOOK_URL,
+        "PRICING_ENABLED": settings.PRICING_ENABLED,
         "nav_categories": nav_categories,
         # Layout for error pages and the legal pages. Visitors held by the
         # pre-launch gate on a path it lets through get the standalone shell,

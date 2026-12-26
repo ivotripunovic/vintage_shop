@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.core.cache import cache
 from django.core.signing import BadSignature
 from django.db import connection
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.utils import timezone
@@ -213,7 +213,9 @@ def manifest(request):
 
 @require_safe
 def pricing(request):
-    """Seller plans with their price, listing limit and expiry (#98)."""
+    """Seller plans (#98); archived, so 404, unless PRICING_ENABLED (#103)."""
+    if not settings.PRICING_ENABLED:
+        raise Http404("The pricing page is archived.")
     return render(request, "core/pricing.html", {"tiers": all_tier_settings()})
 
 
