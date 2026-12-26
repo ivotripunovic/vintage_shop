@@ -474,7 +474,9 @@
                 <p class="text-xs uppercase tracking-widest text-stone-700 mb-4">Prodaj</p>
                 <ul class="space-y-2.5">
                     <li><a href="{% url 'seller_register' %}" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Počni da prodaješ</a></li>
+                    {% if PRICING_ENABLED %}
                     <li><a href="{% url 'pricing' %}" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Cene</a></li>
+                    {% endif %}
                 </ul>
             </div>
             <div>

@@ -4,7 +4,7 @@
 {% block content %}
 
 <article class="max-w-2xl mx-auto py-6 md:py-12 text-sm text-stone-700 leading-relaxed">
-    {% include "core/_legal_header.html" with title="Uslovi korišćenja" updated="3. decembar 2026." %}
+    {% include "core/_legal_header.html" with title="Uslovi korišćenja" updated="26. decembar 2026." %}
 
     <p class="mb-8">Korišćenjem sajta {{ SITE_NAME }} prihvatate ove uslove. Kako postupamo sa vašim podacima piše u <a href="{% url 'privacy' %}" class="underline hover:text-stone-900">politici privatnosti</a>.</p>
 
@@ -43,6 +43,7 @@
         </ul>
     </section>
 
+    {% if PRICING_ENABLED %}
     <section>
         <h2>5. Paketi i plaćanje</h2>
         <ul>
@@ -52,9 +53,10 @@
             <li>Cene paketa možemo promeniti. Nova cena važi od sledećeg obračunskog meseca, a obavestićemo vas pre toga.</li>
         </ul>
     </section>
+    {% endif %}
 
     <section>
-        <h2>6. Sadržaj koji objavljujete</h2>
+        <h2>{% if PRICING_ENABLED %}6{% else %}5{% endif %}. Sadržaj koji objavljujete</h2>
         <ul>
             <li>Tekstovi i fotografije ostaju vaši. Objavom nam dajete neisključivo i besplatno pravo da ih prikazujemo na sajtu i u njegovoj promociji, dok je oglas objavljen.</li>
             <li>Ocene treba da budu iskrene i da se odnose na kupoprodaju. Neprimerenu ocenu možete prijaviti.</li>
@@ -63,17 +65,17 @@
     </section>
 
     <section>
-        <h2>7. Pregled i uklanjanje</h2>
+        <h2>{% if PRICING_ENABLED %}7{% else %}6{% endif %}. Pregled i uklanjanje</h2>
         <p>Oglase, ocene i prijave možemo da pregledamo. Sadržaj koji krši ove uslove ili zakon možemo da izmenimo, sakrijemo ili uklonimo, a nalog koji ih krši da privremeno ili trajno isključimo. Kad god je moguće, javićemo vam razlog.</p>
     </section>
 
     <section>
-        <h2>8. Odgovornost</h2>
+        <h2>{% if PRICING_ENABLED %}8{% else %}7{% endif %}. Odgovornost</h2>
         <p>Trudimo se da sajt radi bez prekida i grešaka, ali to ne možemo da garantujemo. Ne odgovaramo za tačnost oglasa ni za postupke korisnika, niti za štetu nastalu iz kupoprodaje među njima, osim kada je zakon drugačije propisuje.</p>
     </section>
 
     <section>
-        <h2>9. Izmene i merodavno pravo</h2>
+        <h2>{% if PRICING_ENABLED %}9{% else %}8{% endif %}. Izmene i merodavno pravo</h2>
         <p>Ove uslove možemo da izmenimo. Datum na vrhu pokazuje poslednju izmenu, a o važnim izmenama obavestićemo vas emailom pre nego što počnu da važe. Na ove uslove primenjuje se pravo Republike Srbije.</p>
     </section>
 

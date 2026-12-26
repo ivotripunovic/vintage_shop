@@ -349,6 +349,10 @@ os.makedirs(BASE_DIR / "logs", exist_ok=True)
 COMING_SOON = config("COMING_SOON", default=False, cast=bool)
 COMING_SOON_SECRET = config("COMING_SOON_SECRET", default="")
 
+# Pricing page (/cene/), its footer link and the plans section in the terms.
+# Archived for now (off); the page returns 404 until this is turned on
+PRICING_ENABLED = config("PRICING_ENABLED", default=False, cast=bool)
+
 # Waitlist
 # Look up MX records to reject emails on domains that can't receive mail
 WAITLIST_CHECK_DNS = config("WAITLIST_CHECK_DNS", default=True, cast=bool)

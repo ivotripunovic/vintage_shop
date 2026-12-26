@@ -28,6 +28,7 @@ MIDDLEWARE = [
 ]
 
 COMING_SOON = False
+PRICING_ENABLED = False
 
 # No real DNS lookups or background threads in tests
 WAITLIST_CHECK_DNS = False

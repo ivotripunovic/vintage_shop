@@ -2,6 +2,7 @@
 Pricing, contact, privacy and terms pages behind the footer links (#98, #100).
 """
 
+import re
 from decimal import Decimal
 
 from django.test import TestCase, override_settings
@@ -12,6 +13,7 @@ from core.test_waitlist import _middleware_with_coming_soon_gate
 from sellers.models import INVOICE_DUE_DAYS, SellerTier, all_tier_settings
 
 
+@override_settings(PRICING_ENABLED=True)
 class PricingPageTests(TestCase):
     def test_tiers_cheapest_first(self):
         tiers = all_tier_settings()
@@ -62,6 +64,34 @@ class PricingPageTests(TestCase):
         response = self.client.get(reverse("pricing"))
         self.assertContains(response, f'href="{reverse("pricing")}"')
         self.assertContains(response, f'href="{reverse("contact")}"')
+
+
+class ArchivedPricingTests(TestCase):
+    """PRICING_ENABLED is off by default: no page and nothing pointing to it."""
+
+    def test_page_not_found(self):
+        self.assertEqual(self.client.get(reverse("pricing")).status_code, 404)
+
+    def test_footer_has_no_link(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, reverse("contact"))
+        self.assertNotContains(response, reverse("pricing"))
+
+    def test_terms_skip_the_plans_section(self):
+        response = self.client.get(reverse("terms"))
+        self.assertNotContains(response, "Paketi i plaćanje")
+        self.assertNotContains(response, reverse("pricing"))
+        self.assertEqual(self._section_numbers(response), list(range(1, 9)))
+
+    @override_settings(PRICING_ENABLED=True)
+    def test_terms_number_every_section_when_enabled(self):
+        response = self.client.get(reverse("terms"))
+        self.assertContains(response, "5. Paketi i plaćanje")
+        self.assertEqual(self._section_numbers(response), list(range(1, 10)))
+
+    @staticmethod
+    def _section_numbers(response):
+        return [int(n) for n in re.findall(r"<h2>(\d+)\. ", response.content.decode())]
 
 
 class ContactPageTests(TestCase):
@@ -132,6 +162,7 @@ class LegalPagesTests(TestCase):
             self.assertNotContains(response, 'id="nav-categories"')
             self.assertNotContains(response, "<header")
 
+    @override_settings(PRICING_ENABLED=True)
     def test_terms_use_the_invoice_due_days(self):
         response = self.client.get(reverse("terms"))
         self.assertContains(response, f"u roku od {INVOICE_DUE_DAYS} dana")
