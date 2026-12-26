@@ -39,6 +39,7 @@ a shop name, a page at `/seller/<slug>/` and a place in the shops list.
 - Shop setup is only for sellers with a store. When an admin moves a seller
   up to a paid tier, the dashboard shows "Podesi prodavnicu" until the store
   has a name (`Seller.needs_store_setup`).
+  Steps for the admin: [seller-tiers.md](../ops/seller-tiers.md).
 - Seeded shops get mixed tiers (premijum, odrzivo, garazna).
 - Existing Garažna shops lose their public page. Their name and slug are
   kept, and the page comes back if they move up a tier. No migration.
