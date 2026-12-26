@@ -146,7 +146,9 @@ class ArchivedLegalPagesTests(TestCase):
         MIDDLEWARE=_middleware_with_coming_soon_gate(),
     )
     def test_behind_the_coming_soon_gate(self):
-        self.assert_no_legal_links(self.client.get("/"))
+        gate_page = self.client.get("/")
+        self.assert_no_legal_links(gate_page)
+        self.assertContains(gate_page, "Email koristimo samo da vam javimo")
         for name in ["privacy", "terms"]:
             response = self.client.get(reverse(name))
             self.assertNotContains(response, "<header", status_code=404)
