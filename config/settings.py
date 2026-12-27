@@ -349,8 +349,9 @@ os.makedirs(BASE_DIR / "logs", exist_ok=True)
 COMING_SOON = config("COMING_SOON", default=False, cast=bool)
 COMING_SOON_SECRET = config("COMING_SOON_SECRET", default="")
 
-# Pricing page (/cene/), its footer link and the plans section in the terms.
-# Archived for now (off); the page returns 404 until this is turned on
+# Everything users see about plans and prices: the pricing page (/cene/), the
+# plans section in the terms, plan and subscription details in the seller pages,
+# the Premijum filter. Archived for now (off); limits and billing still apply
 PRICING_ENABLED = config("PRICING_ENABLED", default=False, cast=bool)
 
 # Privacy and terms pages (/privatnost/, /uslovi/) and the links to them.

@@ -2,7 +2,7 @@
 Search filter that shows only products from Premijum sellers (issue #5).
 """
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from products.models import Product, ProductCategory, ProductCondition
@@ -16,6 +16,7 @@ def _make_seller(email, tier):
     return seller
 
 
+@override_settings(PRICING_ENABLED=True)
 class PremijumFilterTests(TestCase):
     def setUp(self):
         self.category = ProductCategory.objects.create(name="Odeća", slug="odeca")
@@ -87,3 +88,14 @@ class PremijumFilterTests(TestCase):
         )
         self.assertContains(response, "Samo Premijum prodavci")
         self.assertContains(response, f'href="?q=jakna&amp;condition={self.good.id}"')
+
+    @override_settings(PRICING_ENABLED=False)
+    def test_filter_hidden_and_ignored_while_plans_are_archived(self):
+        for url in [
+            reverse("products_browse"),
+            reverse("category_products", args=[self.category.pk]),
+        ]:
+            response = self.client.get(url, {"premijum": "1"})
+            self.assertNotContains(response, "Samo Premijum prodavci")
+            self.assertNotContains(response, 'name="premijum"')
+            self.assertIn(self.garazna_jacket, list(response.context["products"]))

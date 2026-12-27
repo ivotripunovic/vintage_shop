@@ -2,6 +2,7 @@
 Views for product management (CRUD operations).
 """
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -600,7 +601,7 @@ def category_products_view(request, category_id):
     # Get search and filter parameters
     search_query = request.GET.get("q", "")
     condition_filter = request.GET.get("condition")
-    premijum_only = request.GET.get("premijum") == "1"
+    premijum_only = settings.PRICING_ENABLED and request.GET.get("premijum") == "1"
     sort_by = request.GET.get("sort", "-created_at")
 
     # Include products from this category and all its subcategories
@@ -666,7 +667,7 @@ def products_browse_view(request):
     search_query = request.GET.get("q", "")
     category_filter = request.GET.get("category")
     condition_filter = request.GET.get("condition")
-    premijum_only = request.GET.get("premijum") == "1"
+    premijum_only = settings.PRICING_ENABLED and request.GET.get("premijum") == "1"
     sort_by = request.GET.get("sort", "-created_at")
 
     # Start with published products

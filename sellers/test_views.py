@@ -2,7 +2,7 @@
 Tests for seller views.
 """
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.timezone import now
 
@@ -297,6 +297,7 @@ class TestNavigation(TestCase):
         self.assertNotContains(response, reverse("seller_shop_setup"))
         self.assertNotContains(response, "Tip naloga")
 
+    @override_settings(PRICING_ENABLED=True)
     def test_account_settings_for_a_free_seller(self):
         self.client.force_login(make_seller("s@example.com", "Moja radnja").user)
         response = self.client.get(reverse("account-settings"))
@@ -341,3 +342,53 @@ class TestTraderConfirmation(TestCase):
         self.seller.trader_confirmed_at = now()
         self.seller.save()
         self.assertContains(self.client.get(url), "Trgovac")
+
+
+class HiddenPlansTests(TestCase):
+    """While PRICING_ENABLED is off, sellers see no plans or prices (#108)."""
+
+    PLAN_WORDS = ["Paket", "paket", "Pretplata", "pretplata", "Premijum", "Održivo"]
+    PAGES = [
+        "seller_dashboard",
+        "seller_settings",
+        "seller_bank_details",
+        "account-settings",
+        "contact",
+    ]
+
+    def assert_no_plan_words(self, response):
+        for word in [*self.PLAN_WORDS, "9,99"]:
+            self.assertNotContains(response, word)
+
+    def test_seller_pages_do_not_mention_plans(self):
+        for tier in ["garazna", "odrzivo", "premijum"]:
+            seller = make_seller(f"{tier}@example.com", tier=tier)
+            self.assertIsNotNone(seller.active_subscription)
+            self.client.force_login(seller.user)
+            for name in self.PAGES:
+                with self.subTest(tier=tier, page=name):
+                    self.assert_no_plan_words(self.client.get(reverse(name)))
+
+    def test_store_setup_message_for_a_free_seller(self):
+        self.client.force_login(make_seller("s@example.com").user)
+        response = self.client.get(reverse("seller_shop_setup"), follow=True)
+        self.assertContains(response, "Oglašavate pod svojim imenom")
+        self.assert_no_plan_words(response)
+
+    def test_listing_limit_message(self):
+        seller = make_seller("s@example.com")
+        self.assertEqual(
+            seller.listing_limit_message(),
+            "Dostigli ste mesečni limit od 10 novih oglasa.",
+        )
+        with override_settings(PRICING_ENABLED=True):
+            self.assertIn("za paket Garažna", seller.listing_limit_message())
+
+    @override_settings(PRICING_ENABLED=True)
+    def test_plans_come_back_with_the_setting(self):
+        self.client.force_login(make_seller("s@example.com", tier="odrzivo").user)
+        response = self.client.get(reverse("seller_dashboard"))
+        self.assertContains(response, "Paket")
+        self.assertContains(response, "Pretplata")
+        response = self.client.get(reverse("seller_settings"))
+        self.assertContains(response, "Pretplata")

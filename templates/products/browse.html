@@ -57,10 +57,12 @@
             <option value="title" {% if sort_by == "title" %}selected{% endif %}>Naziv A–Ž</option>
         </select>
     </div>
+    {% if PRICING_ENABLED %}
     <label class="flex items-center gap-2 text-xs uppercase tracking-widest text-stone-500 py-2.5">
         <input type="checkbox" name="premijum" value="1" {% if premijum_only %}checked{% endif %}>
         Samo Premijum prodavci
     </label>
+    {% endif %}
     <button type="submit" class="text-xs uppercase tracking-widest bg-stone-900 text-white px-6 py-2.5 hover:bg-stone-700 transition-colors">Primeni</button>
 </form>
 

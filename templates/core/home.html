@@ -9,7 +9,11 @@
 
 {% if premijum_products %}
     {% url 'products_browse' as browse_url %}
+    {% if PRICING_ENABLED %}
     {% include "core/home_product_section.html" with heading="Novo od Premijum prodavaca" products=premijum_products more_url=browse_url|add:"?premijum=1" %}
+    {% else %}
+    {% include "core/home_product_section.html" with heading="Novo u ponudi" products=premijum_products more_url=browse_url %}
+    {% endif %}
 {% endif %}
 
 
