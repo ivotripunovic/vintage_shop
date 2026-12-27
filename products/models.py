@@ -52,10 +52,6 @@ class ProductCategory(models.Model):
             return f"{self.parent.name} › {self.name}"
         return self.name
 
-    @property
-    def is_top_level(self):
-        return self.parent_id is None
-
     def get_all_ids(self):
         """Return this category's id plus all descendant ids."""
         # One query per tree level rather than one per category
@@ -180,16 +176,6 @@ class Product(SoftDeleteModel):
         if self.listed_at is None:
             return True
         return self.expires_at is not None and self.expires_at <= timezone.now()
-
-    @property
-    def is_available(self):
-        """Check if product is available for purchase."""
-        return self.status == "published" and self.stock > 0
-
-    @property
-    def is_published(self):
-        """Check if product is published."""
-        return self.status == "published"
 
     @property
     def is_listed(self):

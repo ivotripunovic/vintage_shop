@@ -69,7 +69,7 @@ All verified on 2026-11-19 against the code and the dev database.
    "Nije pronađen nalog sa ovom e-adresom" for unknown emails, so anyone can
    test whether an email is registered.
 5. **No rate limits** on login, password reset or resend-verification. That
-   allows password brute force, and mailbox flooding paid for through SendGrid.
+   allows password brute force, and mailbox flooding paid for through our email provider.
 6. **Case-sensitive duplicate check.** `clean_email` uses `email=`, so
    `Foo@x.com` and `foo@x.com` can both register. The PR #72 adapter has to work
    around this (`_pick_user`).

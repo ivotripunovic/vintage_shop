@@ -323,7 +323,6 @@ class QualityTipsTests(SimpleTestCase):
         report = listing_report(product, bad)
         self.assertEqual(report.checks, len(CHECKS))
         self.assertEqual(report.passed, len(CHECKS) - 2)  # sharpness, title
-        self.assertEqual(len(report.for_image(2)), 1)
 
 
 @override_settings(MEDIA_ROOT=MEDIA_ROOT)

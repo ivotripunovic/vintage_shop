@@ -104,7 +104,12 @@ DB_PASSWORD=${DB_PASSWORD}
 DB_HOST=127.0.0.1
 DB_PORT=5432
 
-SENDGRID_API_KEY=
+# SMTP server for outgoing email
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=
+EMAIL_PORT=587
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
 DEFAULT_FROM_EMAIL=noreply@${DOMAIN}
 # Emailed a traceback on every site error (comma-separated)
 ADMINS=
@@ -125,7 +130,7 @@ APPLE_PRIVATE_KEY=
 ENVEOF
     chown "${APP_USER}:www-data" "${APP_DIR}/.env"
     chmod 640 "${APP_DIR}/.env"
-    echo "    .env created — edit it to add SENDGRID_API_KEY and social auth credentials."
+    echo "    .env created — edit it to add the EMAIL_* (SMTP) settings and social auth credentials."
 else
     echo "    .env already exists, skipping."
 fi
@@ -314,7 +319,7 @@ echo "  Setup complete!"
 echo "=========================================="
 echo ""
 echo "Post-setup checklist:"
-echo "  1. Edit ${APP_DIR}/.env and add your SENDGRID_API_KEY"
+echo "  1. Edit ${APP_DIR}/.env and fill in the EMAIL_* (SMTP) settings"
 echo "  2. Create a superuser:"
 echo "     sudo -u ${APP_USER} ${APP_DIR}/venv/bin/python ${APP_DIR}/manage.py createsuperuser"
 echo "  3. Verify the site is running: curl -I https://www.${DOMAIN}"

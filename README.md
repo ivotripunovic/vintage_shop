@@ -86,8 +86,8 @@ vintage_shop/
 - **Backend**: Django 5.2
 - **Database**: PostgreSQL
 - **Frontend**: Django Templates + Tailwind CSS
-- **Task Queue**: APScheduler
-- **Email**: SendGrid
+- **Scheduled Jobs**: cron running management commands
+- **Email**: SMTP
 - **Storage**: Local filesystem
 
 ---

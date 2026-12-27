@@ -63,9 +63,6 @@ class Report:
     def text_tips(self):
         return [tip for tip in self.tips if tip.check in TEXT_CHECKS]
 
-    def for_image(self, image_id):
-        return [tip for tip in self.tips if tip.image_id == image_id]
-
 
 def _say(label, text):
     """'Label: text', or 'Text' when the photo itself is on screen."""

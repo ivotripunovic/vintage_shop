@@ -48,7 +48,7 @@ Run `setup.sh` once on a fresh Ubuntu 22.04+ VPS as root.
 sudo bash deploy/setup.sh <domain> <db_password>
 ```
 
-After it finishes, edit `/srv/django/apps/vintage_shop/.env` and fill in any missing values (e.g. `SENDGRID_API_KEY`).
+After it finishes, edit `/srv/django/apps/vintage_shop/.env` and fill in any missing values (e.g. the `EMAIL_*` SMTP settings).
 
 ### Step 2 — Enable git push deploys
 

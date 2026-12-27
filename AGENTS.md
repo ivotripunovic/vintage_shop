@@ -20,10 +20,10 @@ pytest
 pytest -m "not slow"
 
 # Run a single test file
-pytest users/test_forms.py
+pytest users/test_models.py
 
 # Run a single test
-pytest users/test_forms.py::TestClassName::test_method_name
+pytest users/test_models.py::TestClassName::test_method_name
 
 # Run with coverage
 pytest --cov
@@ -70,8 +70,8 @@ Pre-launch gate in `core.middleware.ComingSoonMiddleware`, toggled by `COMING_SO
 - **Soft deletes**: Products use `SoftDeleteModel` — call `soft_delete()` instead of `delete()`.
 - **Lazy sellers**: no signal creates `Seller` rows. Saving a first listing (or uploading its first photo) opens one with `Seller.open_for`, never just viewing the form; other seller pages send a user without one to the listing form. Show sellers with `display_name`, and link `shop_detail` only when `has_store`.
 - **Environment config**: Uses `python-decouple` — settings read from `.env` file (see `.env.example`).
-- **Forms**: Use django-crispy-forms with Tailwind template pack.
-- **Email**: Console backend in development, SendGrid in production.
+- **Forms**: Plain Django forms, styled with Tailwind classes.
+- **Email**: Console backend in development, SMTP in production (`EMAIL_*` in `.env`).
 
 ### Testing
 
