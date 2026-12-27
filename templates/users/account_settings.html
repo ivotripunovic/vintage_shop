@@ -174,7 +174,7 @@
             {% if user.is_seller and user.seller_profile.has_store %}
             <p class="text-sm text-stone-500">{{ user.seller_profile.shop_name }}</p>
             {% elif user.is_seller %}
-            <p class="text-sm text-stone-500">Oglašavate pod svojim imenom. Naziv i stranica prodavnice dolaze uz pakete Održivo i Premijum.</p>
+            <p class="text-sm text-stone-500">Oglašavate pod svojim imenom.{% if PRICING_ENABLED %} Naziv i stranica prodavnice dolaze uz pakete Održivo i Premijum.{% endif %}</p>
             {% else %}
             <p class="text-sm text-stone-500">Svaki nalog može da prodaje. Dodajte oglas, bez otvaranja prodavnice.</p>
             {% endif %}

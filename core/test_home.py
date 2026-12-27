@@ -5,7 +5,7 @@ sellers (issue #6).
 
 from datetime import timedelta
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -71,6 +71,7 @@ class HomeSectionsTests(TestCase):
         self.assertEqual(self._section("picked_products"), ["Picked mirror"])
         self.assertEqual(self._section("premijum_products"), ["New mirror"])
 
+    @override_settings(PRICING_ENABLED=True)
     def test_sections_render_with_link_to_premijum_filter(self):
         self._make_product(self.premijum, "Premijum desk", is_picked=True)
         self._make_product(self.premijum, "Premijum bed")
@@ -78,3 +79,11 @@ class HomeSectionsTests(TestCase):
         self.assertContains(response, "Izdvojeno")
         self.assertContains(response, "Novo od Premijum prodavaca")
         self.assertContains(response, "?premijum=1")
+
+    def test_premijum_section_is_neutral_while_plans_are_archived(self):
+        product = self._make_product(self.premijum, "Hrastov sto")
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "Novo u ponudi")
+        self.assertContains(response, product.title)
+        self.assertNotContains(response, "Premijum")
+        self.assertNotContains(response, "premijum=1")

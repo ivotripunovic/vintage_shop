@@ -2,6 +2,7 @@
 Views for seller onboarding, dashboard, and account management.
 """
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -25,6 +26,8 @@ from .forms import (
 from .models import STORE_TIERS, Seller
 
 STORE_TIERS_MESSAGE = "Naziv i stranica prodavnice dolaze uz pakete Održivo i Premijum."
+# While plans are not shown (PRICING_ENABLED off)
+NO_STORE_MESSAGE = "Oglašavate pod svojim imenom, bez posebne stranice prodavnice."
 
 
 def _safe_next(request):
@@ -77,7 +80,10 @@ def seller_shop_setup_view(request):
     if setup:
         return setup
     if not seller.has_store:
-        messages.info(request, STORE_TIERS_MESSAGE)
+        messages.info(
+            request,
+            STORE_TIERS_MESSAGE if settings.PRICING_ENABLED else NO_STORE_MESSAGE,
+        )
         return redirect("seller_dashboard")
 
     if request.method == "POST":

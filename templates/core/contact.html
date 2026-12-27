@@ -5,7 +5,7 @@
 
 <div class="max-w-xl mx-auto py-6 md:py-12">
     <h1 class="font-serif text-4xl font-light text-center mb-3">Kontakt</h1>
-    <p class="text-xs text-stone-400 text-center leading-relaxed mb-10">Pitanja o nalogu, paketima ili radu sajta? Pišite nam.</p>
+    <p class="text-xs text-stone-400 text-center leading-relaxed mb-10">Pitanja o nalogu{% if PRICING_ENABLED %}, paketima{% endif %} ili radu sajta? Pišite nam.</p>
 
     {% if CONTACT_EMAIL or INSTAGRAM_URL or FACEBOOK_URL %}
     <section class="border border-neutral-200 p-5 mb-6" aria-labelledby="contact-us">

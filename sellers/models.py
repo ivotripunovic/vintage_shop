@@ -5,6 +5,7 @@ Seller profiles and subscription models.
 from datetime import timedelta
 from decimal import Decimal
 
+from django.conf import settings
 from django.contrib import admin
 from django.db import IntegrityError, models, transaction
 from django.utils import timezone
@@ -273,10 +274,12 @@ class Seller(TimeStampedModel):
 
     def listing_limit_message(self):
         """Message shown when the monthly listing limit is reached."""
-        return (
-            f"Dostigli ste mesečni limit od {self.monthly_listing_limit} "
-            f"novih oglasa za paket {self.get_tier_display()}."
+        message = (
+            f"Dostigli ste mesečni limit od {self.monthly_listing_limit} novih oglasa"
         )
+        if settings.PRICING_ENABLED:
+            message += f" za paket {self.get_tier_display()}"
+        return f"{message}."
 
     def create_initial_subscription(self):
         """Start the seller's monthly subscription at their tier's price."""
