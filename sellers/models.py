@@ -425,20 +425,6 @@ class SellerSubscription(TimeStampedModel):
     def __str__(self):
         return f"{self.seller.shop_name} - {self.plan_type} (${self.amount})"
 
-    @property
-    def is_active(self):
-        """Check if subscription is currently active."""
-        return self.status == "active" and self.end_date is None
-
-    @property
-    def days_until_renewal(self):
-        """Calculate days until subscription renewal."""
-        from datetime import datetime
-
-        if self.renewal_date:
-            return (self.renewal_date - datetime.now().date()).days
-        return None
-
     def cancel(self):
         """Cancel the subscription."""
         self.status = "cancelled"

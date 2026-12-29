@@ -111,11 +111,6 @@ class Invoice(TimeStampedModel):
         delta = self.due_date - timezone.now().date()
         return delta.days
 
-    @property
-    def is_verified(self):
-        """Check if invoice is verified/paid."""
-        return self.status == "verified"
-
     def mark_verified(self):
         """Mark invoice as verified/paid."""
         self.status = "verified"

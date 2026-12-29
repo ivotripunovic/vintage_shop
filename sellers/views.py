@@ -14,7 +14,6 @@ from django.utils.http import url_has_allowed_host_and_scheme, urlencode
 from django.views.decorators.http import require_http_methods
 
 from orders.models import SELLABLE_STATUSES
-from products.models import Product, ProductCondition
 from ratings.models import Rating
 from ratings.services import rating_summary
 

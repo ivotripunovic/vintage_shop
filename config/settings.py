@@ -33,9 +33,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sites",
     # Third party apps
-    "rest_framework",
-    "crispy_forms",
-    "crispy_tailwind",
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
@@ -251,20 +248,6 @@ SOCIALACCOUNT_PROVIDERS = {
     },
 }
 
-# REST Framework
-REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
-    ],
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
-    ],
-}
-
-# Crispy Forms
-CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
-CRISPY_TEMPLATE_PACK = "tailwind"
-
 # Email Configuration
 EMAIL_BACKEND = config(
     "EMAIL_BACKEND",
@@ -369,7 +352,6 @@ CHAT_EMAIL_ASYNC = config("CHAT_EMAIL_ASYNC", default=True, cast=bool)
 # Site Configuration
 SITE_DOMAIN = config("SITE_DOMAIN", default="http://localhost:8000")
 SITE_NAME = config("SITE_NAME", default="Vintage Shop")
-CURRENCY_SYMBOL = config("CURRENCY_SYMBOL", default="RSD")
 INSTAGRAM_URL = config("INSTAGRAM_URL", default="")
 FACEBOOK_URL = config("FACEBOOK_URL", default="")
 # Shown on the contact page (/kontakt/); the page leaves it out when empty

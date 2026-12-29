@@ -300,7 +300,7 @@
 - [ ] Environment configuration (production secrets)
 - [ ] Database backup strategy
 - [ ] Static files collection setup
-- [ ] Email service setup (SMTP or SendGrid)
+- [ ] Email service setup (SMTP)
 - [ ] Logging & monitoring setup (Sentry)
 - [ ] Domain setup
 - [ ] SSL certificate setup
@@ -372,9 +372,9 @@
 ### Decisions Pending
 - [ ] Frontend framework: Django templates + Tailwind vs. React?
 - [ ] Image storage: Local filesystem or S3?
-- [ ] Task queue: Celery + Redis or APScheduler?
+- [ ] Task queue: Celery + Redis or cron?
 - [ ] Hosting platform: DigitalOcean, Render, or AWS?
-- [ ] Email provider: AWS SES, SendGrid, or SMTP?
+- [ ] Email provider: AWS SES or SMTP?
 - [ ] Product edit policy: Can sellers edit published products?
 - [ ] Product review: Automatic or admin-reviewed before going live?
 

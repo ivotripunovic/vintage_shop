@@ -2,11 +2,10 @@
 Tests for buyer product browsing and detail views.
 """
 
-import pytest
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from products.models import Product, ProductCategory, ProductCondition, ProductImage
+from products.models import Product, ProductCategory, ProductCondition
 from sellers.models import Seller
 from users.models import User
 

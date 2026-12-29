@@ -47,14 +47,12 @@
 
 ## Task Queue & Scheduling
 
-**Decision**: APScheduler (Django-compatible)
+**Decision**: cron running Django management commands
 
-- Used for monthly invoice generation
-- Used for overdue invoice detection
-- Runs as background scheduler in same process
+- Used for expiring listings, purging unused photo uploads and backups (`deploy/*.cron`)
 - No external Redis/Celery overhead
 
-**Rationale**: MVP only needs simple scheduled tasks (monthly invoices, daily checks). APScheduler runs in-process with zero additional infrastructure.
+**Rationale**: MVP only needs simple scheduled tasks. Cron is already on the server and needs no extra dependency.
 
 ---
 
@@ -73,13 +71,11 @@
 
 ## Email Service
 
-**Decision**: SendGrid Free Tier
+**Decision**: SMTP through Django's built-in email backend
 
-- 100 emails/day free (enough for invoice reminders)
-- Reliable delivery
-- API integration in Django
+- Configured with the `EMAIL_*` settings in `.env`
 
-**Rationale**: Free tier covers MVP needs, proven reliability
+**Rationale**: Works with any email provider, no extra dependency
 
 ---
 
@@ -136,7 +132,7 @@
 | Item | Cost |
 |------|------|
 | VPS (Django + PostgreSQL) | $5-6 |
-| SendGrid (free tier) | $0 |
+| Email (SMTP) | $0 |
 | Domain (optional first month) | $12 (annual) |
 | **Total** | **~$6/month** |
 
