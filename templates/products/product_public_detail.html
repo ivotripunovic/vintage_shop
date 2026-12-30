@@ -99,14 +99,14 @@
                 <div>
                     <p class="text-sm text-stone-900 mb-1">{{ product.seller.display_name }}</p>
                     {% if product.seller.location %}<p class="text-xs text-stone-400 mb-2">{{ product.seller.location }}</p>{% endif %}
-                    {% if product.seller.has_store %}<a href="{% url 'shop_detail' product.seller.shop_slug %}" class="text-xs uppercase tracking-widest text-stone-400 hover:text-stone-900 transition-colors">Poseti prodavnicu</a>{% endif %}
                 </div>
             </div>
         </div>
 
-        {% if not is_owner %}
+        {% if product.seller.has_store or not is_owner %}
         <div class="border-t border-neutral-200 pt-5 flex gap-3">
-            {% include "favourites/wishlist_button.html" %}
+            {% if product.seller.has_store %}<a href="{% url 'shop_detail' product.seller.shop_slug %}" class="flex items-center text-center border border-stone-900 text-stone-900 text-xs uppercase tracking-widest px-6 py-4 hover:bg-neutral-50 transition-colors">Poseti prodavnicu</a>{% endif %}
+            {% if not is_owner %}<div class="flex shrink-0 whitespace-nowrap">{% include "favourites/wishlist_button.html" %}</div>{% endif %}
         </div>
         {% endif %}
 
