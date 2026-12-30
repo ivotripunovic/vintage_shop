@@ -99,7 +99,7 @@
                 <div>
                     <p class="text-sm text-stone-900 mb-1">{{ product.seller.display_name }}</p>
                     {% if product.seller.location %}<p class="text-xs text-stone-400 mb-2">{{ product.seller.location }}</p>{% endif %}
-                    {% if product.seller.has_store %}<a href="{% url 'shop_detail' product.seller.shop_slug %}" class="text-xs uppercase tracking-widest text-stone-400 hover:text-stone-900 transition-colors">Poseti prodavnicu</a>{% endif %}
+                    {% if product.seller.has_store %}<a href="{% url 'shop_detail' product.seller.shop_slug %}" class="inline-block mt-1 border border-stone-900 text-stone-900 text-xs uppercase tracking-widest px-6 py-4 hover:bg-neutral-50 transition-colors">Poseti prodavnicu</a>{% endif %}
                 </div>
             </div>
         </div>
